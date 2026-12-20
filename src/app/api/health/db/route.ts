@@ -16,7 +16,7 @@ export async function GET() {
                 status: "error",
                 database: "disconnected"
             },
-            {status: 503}
-        );
+            { status: 503 }
+        )
     }
 }
