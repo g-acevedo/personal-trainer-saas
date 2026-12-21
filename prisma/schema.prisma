@@ -328,7 +328,7 @@ model Organization {
   progressCheckins   ProgressCheckin[]
   availabilityRules  AvailabilityRule[]
   appointments       Appointment[]
-  subscriptions Subscription[]
+  subscriptions      Subscription[]
 
   @@index([status, createdAt])
   @@map("organizations")
@@ -757,11 +757,11 @@ model PlanVersion {
 
   version Int
 
-  price           Decimal        @db.Decimal(19, 4)
-  currency        String         @default("ARS") @db.VarChar(3)
+  price           Decimal         @db.Decimal(19, 4)
+  currency        String          @default("ARS") @db.VarChar(3)
   billingInterval BillingInterval @map("billing_interval")
 
-  trialDays       Int @default(14) @map("trial_days")
+  trialDays        Int @default(14) @map("trial_days")
   maxActiveClients Int @map("max_active_clients")
   maxStaffUsers    Int @default(0) @map("max_staff_users")
 
@@ -783,7 +783,7 @@ model Subscription {
   planVersionId  String @map("plan_version_id") @db.Uuid
 
   status   SubscriptionStatus @default(TRIALING)
-  provider PaymentProvider    @default(MERCADO_PAGO) 
+  provider PaymentProvider    @default(MERCADO_PAGO)
 
   providerSubscriptionId String? @map("provider_subscription_id") @db.VarChar(255)
 
@@ -795,7 +795,7 @@ model Subscription {
   currentPeriodStartsAt DateTime? @map("current_period_starts_at") @db.Timestamptz(3)
   currentPeriodEndsAt   DateTime? @map("current_period_ends_at") @db.Timestamptz(3)
 
-  cancelAtPeriodEnd Boolean @default(false) @map("cancel_at_period_end")
+  cancelAtPeriodEnd Boolean   @default(false) @map("cancel_at_period_end")
   canceledAt        DateTime? @map("canceled_at") @db.Timestamptz(3)
   endedAt           DateTime? @map("ended_at") @db.Timestamptz(3)
 
@@ -839,4 +839,35 @@ model Payment {
   @@index([status, createdAt])
   @@index([externalReference])
   @@map("payments")
+}
+
+model WebhookEvent {
+  id String @id @default(uuid()) @db.Uuid
+
+  provider PaymentProvider
+
+  eventId    String  @map("event_id") @db.VarChar(255)
+  eventType  String  @map("event_type") @db.VarChar(120)
+  resourceId String? @map("resource_id") @db.VarChar(255)
+
+  status WebhookStatus @default(RECEIVED)
+
+  payload Json
+
+  attemptCount  Int       @default(0) @map("attempt_count")
+  lastAttemptAt DateTime? @map("last_attempt_at") @db.Timestamptz(3)
+  processedAt   DateTime? @map("processed_at") @db.Timestamptz(3)
+
+  errorMessage String? @map("error_message") @db.Text
+
+  receivedAt DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([provider, eventId])
+  @@index([status, receivedAt])
+  @@index([provider, eventType, receivedAt])
+  @@index([resourceId])
+  @@map("webhook_events")
 }

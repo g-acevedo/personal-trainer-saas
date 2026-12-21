@@ -107,3 +107,28 @@ export type AvailabilityRule = Prisma.AvailabilityRuleModel
  * 
  */
 export type Appointment = Prisma.AppointmentModel
+/**
+ * Model Plan
+ * 
+ */
+export type Plan = Prisma.PlanModel
+/**
+ * Model PlanVersion
+ * 
+ */
+export type PlanVersion = Prisma.PlanVersionModel
+/**
+ * Model Subscription
+ * 
+ */
+export type Subscription = Prisma.SubscriptionModel
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel
+/**
+ * Model WebhookEvent
+ * 
+ */
+export type WebhookEvent = Prisma.WebhookEventModel

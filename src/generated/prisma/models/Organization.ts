@@ -209,6 +209,7 @@ export type OrganizationWhereInput = {
   progressCheckins?: Prisma.ProgressCheckinListRelationFilter
   availabilityRules?: Prisma.AvailabilityRuleListRelationFilter
   appointments?: Prisma.AppointmentListRelationFilter
+  subscriptions?: Prisma.SubscriptionListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -230,6 +231,7 @@ export type OrganizationOrderByWithRelationInput = {
   progressCheckins?: Prisma.ProgressCheckinOrderByRelationAggregateInput
   availabilityRules?: Prisma.AvailabilityRuleOrderByRelationAggregateInput
   appointments?: Prisma.AppointmentOrderByRelationAggregateInput
+  subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -254,6 +256,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   progressCheckins?: Prisma.ProgressCheckinListRelationFilter
   availabilityRules?: Prisma.AvailabilityRuleListRelationFilter
   appointments?: Prisma.AppointmentListRelationFilter
+  subscriptions?: Prisma.SubscriptionListRelationFilter
 }, "id" | "slug">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -301,6 +304,7 @@ export type OrganizationCreateInput = {
   progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -322,6 +326,7 @@ export type OrganizationUncheckedCreateInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -343,6 +348,7 @@ export type OrganizationUpdateInput = {
   progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -364,6 +370,7 @@ export type OrganizationUncheckedUpdateInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -596,6 +603,20 @@ export type OrganizationUpdateOneRequiredWithoutAppointmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutAppointmentsInput, Prisma.OrganizationUpdateWithoutAppointmentsInput>, Prisma.OrganizationUncheckedUpdateWithoutAppointmentsInput>
 }
 
+export type OrganizationCreateNestedOneWithoutSubscriptionsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSubscriptionsInput, Prisma.OrganizationUncheckedCreateWithoutSubscriptionsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSubscriptionsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutSubscriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSubscriptionsInput, Prisma.OrganizationUncheckedCreateWithoutSubscriptionsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSubscriptionsInput
+  upsert?: Prisma.OrganizationUpsertWithoutSubscriptionsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutSubscriptionsInput, Prisma.OrganizationUpdateWithoutSubscriptionsInput>, Prisma.OrganizationUncheckedUpdateWithoutSubscriptionsInput>
+}
+
 export type OrganizationCreateWithoutClientProfilesInput = {
   id?: string
   name: string
@@ -614,6 +635,7 @@ export type OrganizationCreateWithoutClientProfilesInput = {
   progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutClientProfilesInput = {
@@ -634,6 +656,7 @@ export type OrganizationUncheckedCreateWithoutClientProfilesInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutClientProfilesInput = {
@@ -670,6 +693,7 @@ export type OrganizationUpdateWithoutClientProfilesInput = {
   progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutClientProfilesInput = {
@@ -690,6 +714,7 @@ export type OrganizationUncheckedUpdateWithoutClientProfilesInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutClientInvitationsInput = {
@@ -710,6 +735,7 @@ export type OrganizationCreateWithoutClientInvitationsInput = {
   progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutClientInvitationsInput = {
@@ -730,6 +756,7 @@ export type OrganizationUncheckedCreateWithoutClientInvitationsInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutClientInvitationsInput = {
@@ -766,6 +793,7 @@ export type OrganizationUpdateWithoutClientInvitationsInput = {
   progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutClientInvitationsInput = {
@@ -786,6 +814,7 @@ export type OrganizationUncheckedUpdateWithoutClientInvitationsInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutMembershipsInput = {
@@ -806,6 +835,7 @@ export type OrganizationCreateWithoutMembershipsInput = {
   progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMembershipsInput = {
@@ -826,6 +856,7 @@ export type OrganizationUncheckedCreateWithoutMembershipsInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMembershipsInput = {
@@ -862,6 +893,7 @@ export type OrganizationUpdateWithoutMembershipsInput = {
   progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
@@ -882,6 +914,7 @@ export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutExercisesInput = {
@@ -902,6 +935,7 @@ export type OrganizationCreateWithoutExercisesInput = {
   progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutExercisesInput = {
@@ -922,6 +956,7 @@ export type OrganizationUncheckedCreateWithoutExercisesInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutExercisesInput = {
@@ -958,6 +993,7 @@ export type OrganizationUpdateWithoutExercisesInput = {
   progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutExercisesInput = {
@@ -978,6 +1014,7 @@ export type OrganizationUncheckedUpdateWithoutExercisesInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutTrainingProgramsInput = {
@@ -998,6 +1035,7 @@ export type OrganizationCreateWithoutTrainingProgramsInput = {
   progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutTrainingProgramsInput = {
@@ -1018,6 +1056,7 @@ export type OrganizationUncheckedCreateWithoutTrainingProgramsInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutTrainingProgramsInput = {
@@ -1054,6 +1093,7 @@ export type OrganizationUpdateWithoutTrainingProgramsInput = {
   progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutTrainingProgramsInput = {
@@ -1074,6 +1114,7 @@ export type OrganizationUncheckedUpdateWithoutTrainingProgramsInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutProgramVersionsInput = {
@@ -1094,6 +1135,7 @@ export type OrganizationCreateWithoutProgramVersionsInput = {
   progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutProgramVersionsInput = {
@@ -1114,6 +1156,7 @@ export type OrganizationUncheckedCreateWithoutProgramVersionsInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutProgramVersionsInput = {
@@ -1150,6 +1193,7 @@ export type OrganizationUpdateWithoutProgramVersionsInput = {
   progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutProgramVersionsInput = {
@@ -1170,6 +1214,7 @@ export type OrganizationUncheckedUpdateWithoutProgramVersionsInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutProgramAssignmentsInput = {
@@ -1190,6 +1235,7 @@ export type OrganizationCreateWithoutProgramAssignmentsInput = {
   progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutProgramAssignmentsInput = {
@@ -1210,6 +1256,7 @@ export type OrganizationUncheckedCreateWithoutProgramAssignmentsInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutProgramAssignmentsInput = {
@@ -1246,6 +1293,7 @@ export type OrganizationUpdateWithoutProgramAssignmentsInput = {
   progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutProgramAssignmentsInput = {
@@ -1266,6 +1314,7 @@ export type OrganizationUncheckedUpdateWithoutProgramAssignmentsInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutWorkoutSessionsInput = {
@@ -1286,6 +1335,7 @@ export type OrganizationCreateWithoutWorkoutSessionsInput = {
   progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutWorkoutSessionsInput = {
@@ -1306,6 +1356,7 @@ export type OrganizationUncheckedCreateWithoutWorkoutSessionsInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutWorkoutSessionsInput = {
@@ -1342,6 +1393,7 @@ export type OrganizationUpdateWithoutWorkoutSessionsInput = {
   progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutWorkoutSessionsInput = {
@@ -1362,6 +1414,7 @@ export type OrganizationUncheckedUpdateWithoutWorkoutSessionsInput = {
   progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutProgressCheckinsInput = {
@@ -1382,6 +1435,7 @@ export type OrganizationCreateWithoutProgressCheckinsInput = {
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutProgressCheckinsInput = {
@@ -1402,6 +1456,7 @@ export type OrganizationUncheckedCreateWithoutProgressCheckinsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutProgressCheckinsInput = {
@@ -1438,6 +1493,7 @@ export type OrganizationUpdateWithoutProgressCheckinsInput = {
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutProgressCheckinsInput = {
@@ -1458,6 +1514,7 @@ export type OrganizationUncheckedUpdateWithoutProgressCheckinsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutAvailabilityRulesInput = {
@@ -1478,6 +1535,7 @@ export type OrganizationCreateWithoutAvailabilityRulesInput = {
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
   progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAvailabilityRulesInput = {
@@ -1498,6 +1556,7 @@ export type OrganizationUncheckedCreateWithoutAvailabilityRulesInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
   progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
   appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAvailabilityRulesInput = {
@@ -1534,6 +1593,7 @@ export type OrganizationUpdateWithoutAvailabilityRulesInput = {
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
   progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAvailabilityRulesInput = {
@@ -1554,6 +1614,7 @@ export type OrganizationUncheckedUpdateWithoutAvailabilityRulesInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
   progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
   appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutAppointmentsInput = {
@@ -1574,6 +1635,7 @@ export type OrganizationCreateWithoutAppointmentsInput = {
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
   progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAppointmentsInput = {
@@ -1594,6 +1656,7 @@ export type OrganizationUncheckedCreateWithoutAppointmentsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
   progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAppointmentsInput = {
@@ -1630,6 +1693,7 @@ export type OrganizationUpdateWithoutAppointmentsInput = {
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
   progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAppointmentsInput = {
@@ -1650,6 +1714,107 @@ export type OrganizationUncheckedUpdateWithoutAppointmentsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
   progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
   availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutSubscriptionsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutSubscriptionsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutSubscriptionsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSubscriptionsInput, Prisma.OrganizationUncheckedCreateWithoutSubscriptionsInput>
+}
+
+export type OrganizationUpsertWithoutSubscriptionsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutSubscriptionsInput, Prisma.OrganizationUncheckedUpdateWithoutSubscriptionsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSubscriptionsInput, Prisma.OrganizationUncheckedCreateWithoutSubscriptionsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutSubscriptionsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutSubscriptionsInput, Prisma.OrganizationUncheckedUpdateWithoutSubscriptionsInput>
+}
+
+export type OrganizationUpdateWithoutSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -1669,6 +1834,7 @@ export type OrganizationCountOutputType = {
   progressCheckins: number
   availabilityRules: number
   appointments: number
+  subscriptions: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1683,6 +1849,7 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   progressCheckins?: boolean | OrganizationCountOutputTypeCountProgressCheckinsArgs
   availabilityRules?: boolean | OrganizationCountOutputTypeCountAvailabilityRulesArgs
   appointments?: boolean | OrganizationCountOutputTypeCountAppointmentsArgs
+  subscriptions?: boolean | OrganizationCountOutputTypeCountSubscriptionsArgs
 }
 
 /**
@@ -1772,6 +1939,13 @@ export type OrganizationCountOutputTypeCountAppointmentsArgs<ExtArgs extends run
   where?: Prisma.AppointmentWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SubscriptionWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1792,6 +1966,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   progressCheckins?: boolean | Prisma.Organization$progressCheckinsArgs<ExtArgs>
   availabilityRules?: boolean | Prisma.Organization$availabilityRulesArgs<ExtArgs>
   appointments?: boolean | Prisma.Organization$appointmentsArgs<ExtArgs>
+  subscriptions?: boolean | Prisma.Organization$subscriptionsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -1838,6 +2013,7 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   progressCheckins?: boolean | Prisma.Organization$progressCheckinsArgs<ExtArgs>
   availabilityRules?: boolean | Prisma.Organization$availabilityRulesArgs<ExtArgs>
   appointments?: boolean | Prisma.Organization$appointmentsArgs<ExtArgs>
+  subscriptions?: boolean | Prisma.Organization$subscriptionsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1857,6 +2033,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     progressCheckins: Prisma.$ProgressCheckinPayload<ExtArgs>[]
     availabilityRules: Prisma.$AvailabilityRulePayload<ExtArgs>[]
     appointments: Prisma.$AppointmentPayload<ExtArgs>[]
+    subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2271,6 +2448,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   progressCheckins<T extends Prisma.Organization$progressCheckinsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$progressCheckinsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgressCheckinPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   availabilityRules<T extends Prisma.Organization$availabilityRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$availabilityRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AvailabilityRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   appointments<T extends Prisma.Organization$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  subscriptions<T extends Prisma.Organization$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2961,6 +3139,30 @@ export type Organization$appointmentsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.AppointmentScalarFieldEnum | Prisma.AppointmentScalarFieldEnum[]
+}
+
+/**
+ * Organization.subscriptions
+ */
+export type Organization$subscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Subscription
+   */
+  select?: Prisma.SubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Subscription
+   */
+  omit?: Prisma.SubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubscriptionInclude<ExtArgs> | null
+  where?: Prisma.SubscriptionWhereInput
+  orderBy?: Prisma.SubscriptionOrderByWithRelationInput | Prisma.SubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.SubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SubscriptionScalarFieldEnum | Prisma.SubscriptionScalarFieldEnum[]
 }
 
 /**
