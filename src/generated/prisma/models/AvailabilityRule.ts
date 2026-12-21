@@ -273,7 +273,7 @@ export type AvailabilityRuleWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"AvailabilityRule"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AvailabilityRule"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
-  coachUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  coachMembership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
 }
 
 export type AvailabilityRuleOrderByWithRelationInput = {
@@ -289,7 +289,7 @@ export type AvailabilityRuleOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
-  coachUser?: Prisma.UserOrderByWithRelationInput
+  coachMembership?: Prisma.MembershipOrderByWithRelationInput
 }
 
 export type AvailabilityRuleWhereUniqueInput = Prisma.AtLeast<{
@@ -308,7 +308,7 @@ export type AvailabilityRuleWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"AvailabilityRule"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AvailabilityRule"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
-  coachUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  coachMembership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
 }, "id">
 
 export type AvailabilityRuleOrderByWithAggregationInput = {
@@ -358,7 +358,7 @@ export type AvailabilityRuleCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutAvailabilityRulesInput
-  coachUser: Prisma.UserCreateNestedOneWithoutAvailabilityRulesInput
+  coachMembership: Prisma.MembershipCreateNestedOneWithoutAvailabilityRulesInput
 }
 
 export type AvailabilityRuleUncheckedCreateInput = {
@@ -386,7 +386,7 @@ export type AvailabilityRuleUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutAvailabilityRulesNestedInput
-  coachUser?: Prisma.UserUpdateOneRequiredWithoutAvailabilityRulesNestedInput
+  coachMembership?: Prisma.MembershipUpdateOneRequiredWithoutAvailabilityRulesNestedInput
 }
 
 export type AvailabilityRuleUncheckedUpdateInput = {
@@ -507,48 +507,6 @@ export type AvailabilityRuleSumOrderByAggregateInput = {
   endMinute?: Prisma.SortOrder
 }
 
-export type AvailabilityRuleCreateNestedManyWithoutCoachUserInput = {
-  create?: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutCoachUserInput, Prisma.AvailabilityRuleUncheckedCreateWithoutCoachUserInput> | Prisma.AvailabilityRuleCreateWithoutCoachUserInput[] | Prisma.AvailabilityRuleUncheckedCreateWithoutCoachUserInput[]
-  connectOrCreate?: Prisma.AvailabilityRuleCreateOrConnectWithoutCoachUserInput | Prisma.AvailabilityRuleCreateOrConnectWithoutCoachUserInput[]
-  createMany?: Prisma.AvailabilityRuleCreateManyCoachUserInputEnvelope
-  connect?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
-}
-
-export type AvailabilityRuleUncheckedCreateNestedManyWithoutCoachUserInput = {
-  create?: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutCoachUserInput, Prisma.AvailabilityRuleUncheckedCreateWithoutCoachUserInput> | Prisma.AvailabilityRuleCreateWithoutCoachUserInput[] | Prisma.AvailabilityRuleUncheckedCreateWithoutCoachUserInput[]
-  connectOrCreate?: Prisma.AvailabilityRuleCreateOrConnectWithoutCoachUserInput | Prisma.AvailabilityRuleCreateOrConnectWithoutCoachUserInput[]
-  createMany?: Prisma.AvailabilityRuleCreateManyCoachUserInputEnvelope
-  connect?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
-}
-
-export type AvailabilityRuleUpdateManyWithoutCoachUserNestedInput = {
-  create?: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutCoachUserInput, Prisma.AvailabilityRuleUncheckedCreateWithoutCoachUserInput> | Prisma.AvailabilityRuleCreateWithoutCoachUserInput[] | Prisma.AvailabilityRuleUncheckedCreateWithoutCoachUserInput[]
-  connectOrCreate?: Prisma.AvailabilityRuleCreateOrConnectWithoutCoachUserInput | Prisma.AvailabilityRuleCreateOrConnectWithoutCoachUserInput[]
-  upsert?: Prisma.AvailabilityRuleUpsertWithWhereUniqueWithoutCoachUserInput | Prisma.AvailabilityRuleUpsertWithWhereUniqueWithoutCoachUserInput[]
-  createMany?: Prisma.AvailabilityRuleCreateManyCoachUserInputEnvelope
-  set?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
-  disconnect?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
-  delete?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
-  connect?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
-  update?: Prisma.AvailabilityRuleUpdateWithWhereUniqueWithoutCoachUserInput | Prisma.AvailabilityRuleUpdateWithWhereUniqueWithoutCoachUserInput[]
-  updateMany?: Prisma.AvailabilityRuleUpdateManyWithWhereWithoutCoachUserInput | Prisma.AvailabilityRuleUpdateManyWithWhereWithoutCoachUserInput[]
-  deleteMany?: Prisma.AvailabilityRuleScalarWhereInput | Prisma.AvailabilityRuleScalarWhereInput[]
-}
-
-export type AvailabilityRuleUncheckedUpdateManyWithoutCoachUserNestedInput = {
-  create?: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutCoachUserInput, Prisma.AvailabilityRuleUncheckedCreateWithoutCoachUserInput> | Prisma.AvailabilityRuleCreateWithoutCoachUserInput[] | Prisma.AvailabilityRuleUncheckedCreateWithoutCoachUserInput[]
-  connectOrCreate?: Prisma.AvailabilityRuleCreateOrConnectWithoutCoachUserInput | Prisma.AvailabilityRuleCreateOrConnectWithoutCoachUserInput[]
-  upsert?: Prisma.AvailabilityRuleUpsertWithWhereUniqueWithoutCoachUserInput | Prisma.AvailabilityRuleUpsertWithWhereUniqueWithoutCoachUserInput[]
-  createMany?: Prisma.AvailabilityRuleCreateManyCoachUserInputEnvelope
-  set?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
-  disconnect?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
-  delete?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
-  connect?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
-  update?: Prisma.AvailabilityRuleUpdateWithWhereUniqueWithoutCoachUserInput | Prisma.AvailabilityRuleUpdateWithWhereUniqueWithoutCoachUserInput[]
-  updateMany?: Prisma.AvailabilityRuleUpdateManyWithWhereWithoutCoachUserInput | Prisma.AvailabilityRuleUpdateManyWithWhereWithoutCoachUserInput[]
-  deleteMany?: Prisma.AvailabilityRuleScalarWhereInput | Prisma.AvailabilityRuleScalarWhereInput[]
-}
-
 export type AvailabilityRuleCreateNestedManyWithoutOrganizationInput = {
   create?: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutOrganizationInput, Prisma.AvailabilityRuleUncheckedCreateWithoutOrganizationInput> | Prisma.AvailabilityRuleCreateWithoutOrganizationInput[] | Prisma.AvailabilityRuleUncheckedCreateWithoutOrganizationInput[]
   connectOrCreate?: Prisma.AvailabilityRuleCreateOrConnectWithoutOrganizationInput | Prisma.AvailabilityRuleCreateOrConnectWithoutOrganizationInput[]
@@ -591,73 +549,46 @@ export type AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput = 
   deleteMany?: Prisma.AvailabilityRuleScalarWhereInput | Prisma.AvailabilityRuleScalarWhereInput[]
 }
 
-export type AvailabilityRuleCreateWithoutCoachUserInput = {
-  id?: string
-  dayOfWeek: number
-  startMinute: number
-  endMinute: number
-  effectiveFrom?: Date | string | null
-  effectiveUntil?: Date | string | null
-  isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutAvailabilityRulesInput
+export type AvailabilityRuleCreateNestedManyWithoutCoachMembershipInput = {
+  create?: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutCoachMembershipInput, Prisma.AvailabilityRuleUncheckedCreateWithoutCoachMembershipInput> | Prisma.AvailabilityRuleCreateWithoutCoachMembershipInput[] | Prisma.AvailabilityRuleUncheckedCreateWithoutCoachMembershipInput[]
+  connectOrCreate?: Prisma.AvailabilityRuleCreateOrConnectWithoutCoachMembershipInput | Prisma.AvailabilityRuleCreateOrConnectWithoutCoachMembershipInput[]
+  createMany?: Prisma.AvailabilityRuleCreateManyCoachMembershipInputEnvelope
+  connect?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
 }
 
-export type AvailabilityRuleUncheckedCreateWithoutCoachUserInput = {
-  id?: string
-  organizationId: string
-  dayOfWeek: number
-  startMinute: number
-  endMinute: number
-  effectiveFrom?: Date | string | null
-  effectiveUntil?: Date | string | null
-  isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
+export type AvailabilityRuleUncheckedCreateNestedManyWithoutCoachMembershipInput = {
+  create?: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutCoachMembershipInput, Prisma.AvailabilityRuleUncheckedCreateWithoutCoachMembershipInput> | Prisma.AvailabilityRuleCreateWithoutCoachMembershipInput[] | Prisma.AvailabilityRuleUncheckedCreateWithoutCoachMembershipInput[]
+  connectOrCreate?: Prisma.AvailabilityRuleCreateOrConnectWithoutCoachMembershipInput | Prisma.AvailabilityRuleCreateOrConnectWithoutCoachMembershipInput[]
+  createMany?: Prisma.AvailabilityRuleCreateManyCoachMembershipInputEnvelope
+  connect?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
 }
 
-export type AvailabilityRuleCreateOrConnectWithoutCoachUserInput = {
-  where: Prisma.AvailabilityRuleWhereUniqueInput
-  create: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutCoachUserInput, Prisma.AvailabilityRuleUncheckedCreateWithoutCoachUserInput>
+export type AvailabilityRuleUpdateManyWithoutCoachMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutCoachMembershipInput, Prisma.AvailabilityRuleUncheckedCreateWithoutCoachMembershipInput> | Prisma.AvailabilityRuleCreateWithoutCoachMembershipInput[] | Prisma.AvailabilityRuleUncheckedCreateWithoutCoachMembershipInput[]
+  connectOrCreate?: Prisma.AvailabilityRuleCreateOrConnectWithoutCoachMembershipInput | Prisma.AvailabilityRuleCreateOrConnectWithoutCoachMembershipInput[]
+  upsert?: Prisma.AvailabilityRuleUpsertWithWhereUniqueWithoutCoachMembershipInput | Prisma.AvailabilityRuleUpsertWithWhereUniqueWithoutCoachMembershipInput[]
+  createMany?: Prisma.AvailabilityRuleCreateManyCoachMembershipInputEnvelope
+  set?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
+  disconnect?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
+  delete?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
+  connect?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
+  update?: Prisma.AvailabilityRuleUpdateWithWhereUniqueWithoutCoachMembershipInput | Prisma.AvailabilityRuleUpdateWithWhereUniqueWithoutCoachMembershipInput[]
+  updateMany?: Prisma.AvailabilityRuleUpdateManyWithWhereWithoutCoachMembershipInput | Prisma.AvailabilityRuleUpdateManyWithWhereWithoutCoachMembershipInput[]
+  deleteMany?: Prisma.AvailabilityRuleScalarWhereInput | Prisma.AvailabilityRuleScalarWhereInput[]
 }
 
-export type AvailabilityRuleCreateManyCoachUserInputEnvelope = {
-  data: Prisma.AvailabilityRuleCreateManyCoachUserInput | Prisma.AvailabilityRuleCreateManyCoachUserInput[]
-  skipDuplicates?: boolean
-}
-
-export type AvailabilityRuleUpsertWithWhereUniqueWithoutCoachUserInput = {
-  where: Prisma.AvailabilityRuleWhereUniqueInput
-  update: Prisma.XOR<Prisma.AvailabilityRuleUpdateWithoutCoachUserInput, Prisma.AvailabilityRuleUncheckedUpdateWithoutCoachUserInput>
-  create: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutCoachUserInput, Prisma.AvailabilityRuleUncheckedCreateWithoutCoachUserInput>
-}
-
-export type AvailabilityRuleUpdateWithWhereUniqueWithoutCoachUserInput = {
-  where: Prisma.AvailabilityRuleWhereUniqueInput
-  data: Prisma.XOR<Prisma.AvailabilityRuleUpdateWithoutCoachUserInput, Prisma.AvailabilityRuleUncheckedUpdateWithoutCoachUserInput>
-}
-
-export type AvailabilityRuleUpdateManyWithWhereWithoutCoachUserInput = {
-  where: Prisma.AvailabilityRuleScalarWhereInput
-  data: Prisma.XOR<Prisma.AvailabilityRuleUpdateManyMutationInput, Prisma.AvailabilityRuleUncheckedUpdateManyWithoutCoachUserInput>
-}
-
-export type AvailabilityRuleScalarWhereInput = {
-  AND?: Prisma.AvailabilityRuleScalarWhereInput | Prisma.AvailabilityRuleScalarWhereInput[]
-  OR?: Prisma.AvailabilityRuleScalarWhereInput[]
-  NOT?: Prisma.AvailabilityRuleScalarWhereInput | Prisma.AvailabilityRuleScalarWhereInput[]
-  id?: Prisma.UuidFilter<"AvailabilityRule"> | string
-  organizationId?: Prisma.UuidFilter<"AvailabilityRule"> | string
-  coachUserId?: Prisma.UuidFilter<"AvailabilityRule"> | string
-  dayOfWeek?: Prisma.IntFilter<"AvailabilityRule"> | number
-  startMinute?: Prisma.IntFilter<"AvailabilityRule"> | number
-  endMinute?: Prisma.IntFilter<"AvailabilityRule"> | number
-  effectiveFrom?: Prisma.DateTimeNullableFilter<"AvailabilityRule"> | Date | string | null
-  effectiveUntil?: Prisma.DateTimeNullableFilter<"AvailabilityRule"> | Date | string | null
-  isActive?: Prisma.BoolFilter<"AvailabilityRule"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"AvailabilityRule"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"AvailabilityRule"> | Date | string
+export type AvailabilityRuleUncheckedUpdateManyWithoutCoachMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutCoachMembershipInput, Prisma.AvailabilityRuleUncheckedCreateWithoutCoachMembershipInput> | Prisma.AvailabilityRuleCreateWithoutCoachMembershipInput[] | Prisma.AvailabilityRuleUncheckedCreateWithoutCoachMembershipInput[]
+  connectOrCreate?: Prisma.AvailabilityRuleCreateOrConnectWithoutCoachMembershipInput | Prisma.AvailabilityRuleCreateOrConnectWithoutCoachMembershipInput[]
+  upsert?: Prisma.AvailabilityRuleUpsertWithWhereUniqueWithoutCoachMembershipInput | Prisma.AvailabilityRuleUpsertWithWhereUniqueWithoutCoachMembershipInput[]
+  createMany?: Prisma.AvailabilityRuleCreateManyCoachMembershipInputEnvelope
+  set?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
+  disconnect?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
+  delete?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
+  connect?: Prisma.AvailabilityRuleWhereUniqueInput | Prisma.AvailabilityRuleWhereUniqueInput[]
+  update?: Prisma.AvailabilityRuleUpdateWithWhereUniqueWithoutCoachMembershipInput | Prisma.AvailabilityRuleUpdateWithWhereUniqueWithoutCoachMembershipInput[]
+  updateMany?: Prisma.AvailabilityRuleUpdateManyWithWhereWithoutCoachMembershipInput | Prisma.AvailabilityRuleUpdateManyWithWhereWithoutCoachMembershipInput[]
+  deleteMany?: Prisma.AvailabilityRuleScalarWhereInput | Prisma.AvailabilityRuleScalarWhereInput[]
 }
 
 export type AvailabilityRuleCreateWithoutOrganizationInput = {
@@ -670,7 +601,7 @@ export type AvailabilityRuleCreateWithoutOrganizationInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  coachUser: Prisma.UserCreateNestedOneWithoutAvailabilityRulesInput
+  coachMembership: Prisma.MembershipCreateNestedOneWithoutAvailabilityRulesInput
 }
 
 export type AvailabilityRuleUncheckedCreateWithoutOrganizationInput = {
@@ -712,9 +643,38 @@ export type AvailabilityRuleUpdateManyWithWhereWithoutOrganizationInput = {
   data: Prisma.XOR<Prisma.AvailabilityRuleUpdateManyMutationInput, Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationInput>
 }
 
-export type AvailabilityRuleCreateManyCoachUserInput = {
+export type AvailabilityRuleScalarWhereInput = {
+  AND?: Prisma.AvailabilityRuleScalarWhereInput | Prisma.AvailabilityRuleScalarWhereInput[]
+  OR?: Prisma.AvailabilityRuleScalarWhereInput[]
+  NOT?: Prisma.AvailabilityRuleScalarWhereInput | Prisma.AvailabilityRuleScalarWhereInput[]
+  id?: Prisma.UuidFilter<"AvailabilityRule"> | string
+  organizationId?: Prisma.UuidFilter<"AvailabilityRule"> | string
+  coachUserId?: Prisma.UuidFilter<"AvailabilityRule"> | string
+  dayOfWeek?: Prisma.IntFilter<"AvailabilityRule"> | number
+  startMinute?: Prisma.IntFilter<"AvailabilityRule"> | number
+  endMinute?: Prisma.IntFilter<"AvailabilityRule"> | number
+  effectiveFrom?: Prisma.DateTimeNullableFilter<"AvailabilityRule"> | Date | string | null
+  effectiveUntil?: Prisma.DateTimeNullableFilter<"AvailabilityRule"> | Date | string | null
+  isActive?: Prisma.BoolFilter<"AvailabilityRule"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"AvailabilityRule"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"AvailabilityRule"> | Date | string
+}
+
+export type AvailabilityRuleCreateWithoutCoachMembershipInput = {
   id?: string
-  organizationId: string
+  dayOfWeek: number
+  startMinute: number
+  endMinute: number
+  effectiveFrom?: Date | string | null
+  effectiveUntil?: Date | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutAvailabilityRulesInput
+}
+
+export type AvailabilityRuleUncheckedCreateWithoutCoachMembershipInput = {
+  id?: string
   dayOfWeek: number
   startMinute: number
   endMinute: number
@@ -725,43 +685,30 @@ export type AvailabilityRuleCreateManyCoachUserInput = {
   updatedAt?: Date | string
 }
 
-export type AvailabilityRuleUpdateWithoutCoachUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
-  startMinute?: Prisma.IntFieldUpdateOperationsInput | number
-  endMinute?: Prisma.IntFieldUpdateOperationsInput | number
-  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutAvailabilityRulesNestedInput
+export type AvailabilityRuleCreateOrConnectWithoutCoachMembershipInput = {
+  where: Prisma.AvailabilityRuleWhereUniqueInput
+  create: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutCoachMembershipInput, Prisma.AvailabilityRuleUncheckedCreateWithoutCoachMembershipInput>
 }
 
-export type AvailabilityRuleUncheckedUpdateWithoutCoachUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
-  startMinute?: Prisma.IntFieldUpdateOperationsInput | number
-  endMinute?: Prisma.IntFieldUpdateOperationsInput | number
-  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type AvailabilityRuleCreateManyCoachMembershipInputEnvelope = {
+  data: Prisma.AvailabilityRuleCreateManyCoachMembershipInput | Prisma.AvailabilityRuleCreateManyCoachMembershipInput[]
+  skipDuplicates?: boolean
 }
 
-export type AvailabilityRuleUncheckedUpdateManyWithoutCoachUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
-  startMinute?: Prisma.IntFieldUpdateOperationsInput | number
-  endMinute?: Prisma.IntFieldUpdateOperationsInput | number
-  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type AvailabilityRuleUpsertWithWhereUniqueWithoutCoachMembershipInput = {
+  where: Prisma.AvailabilityRuleWhereUniqueInput
+  update: Prisma.XOR<Prisma.AvailabilityRuleUpdateWithoutCoachMembershipInput, Prisma.AvailabilityRuleUncheckedUpdateWithoutCoachMembershipInput>
+  create: Prisma.XOR<Prisma.AvailabilityRuleCreateWithoutCoachMembershipInput, Prisma.AvailabilityRuleUncheckedCreateWithoutCoachMembershipInput>
+}
+
+export type AvailabilityRuleUpdateWithWhereUniqueWithoutCoachMembershipInput = {
+  where: Prisma.AvailabilityRuleWhereUniqueInput
+  data: Prisma.XOR<Prisma.AvailabilityRuleUpdateWithoutCoachMembershipInput, Prisma.AvailabilityRuleUncheckedUpdateWithoutCoachMembershipInput>
+}
+
+export type AvailabilityRuleUpdateManyWithWhereWithoutCoachMembershipInput = {
+  where: Prisma.AvailabilityRuleScalarWhereInput
+  data: Prisma.XOR<Prisma.AvailabilityRuleUpdateManyMutationInput, Prisma.AvailabilityRuleUncheckedUpdateManyWithoutCoachMembershipInput>
 }
 
 export type AvailabilityRuleCreateManyOrganizationInput = {
@@ -787,7 +734,7 @@ export type AvailabilityRuleUpdateWithoutOrganizationInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  coachUser?: Prisma.UserUpdateOneRequiredWithoutAvailabilityRulesNestedInput
+  coachMembership?: Prisma.MembershipUpdateOneRequiredWithoutAvailabilityRulesNestedInput
 }
 
 export type AvailabilityRuleUncheckedUpdateWithoutOrganizationInput = {
@@ -816,6 +763,55 @@ export type AvailabilityRuleUncheckedUpdateManyWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type AvailabilityRuleCreateManyCoachMembershipInput = {
+  id?: string
+  dayOfWeek: number
+  startMinute: number
+  endMinute: number
+  effectiveFrom?: Date | string | null
+  effectiveUntil?: Date | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AvailabilityRuleUpdateWithoutCoachMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
+  startMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  endMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutAvailabilityRulesNestedInput
+}
+
+export type AvailabilityRuleUncheckedUpdateWithoutCoachMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
+  startMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  endMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AvailabilityRuleUncheckedUpdateManyWithoutCoachMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
+  startMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  endMinute?: Prisma.IntFieldUpdateOperationsInput | number
+  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type AvailabilityRuleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -831,7 +827,7 @@ export type AvailabilityRuleSelect<ExtArgs extends runtime.Types.Extensions.Inte
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  coachUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  coachMembership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["availabilityRule"]>
 
 export type AvailabilityRuleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -847,7 +843,7 @@ export type AvailabilityRuleSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  coachUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  coachMembership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["availabilityRule"]>
 
 export type AvailabilityRuleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -863,7 +859,7 @@ export type AvailabilityRuleSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  coachUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  coachMembership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["availabilityRule"]>
 
 export type AvailabilityRuleSelectScalar = {
@@ -883,22 +879,22 @@ export type AvailabilityRuleSelectScalar = {
 export type AvailabilityRuleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "coachUserId" | "dayOfWeek" | "startMinute" | "endMinute" | "effectiveFrom" | "effectiveUntil" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["availabilityRule"]>
 export type AvailabilityRuleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  coachUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  coachMembership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
 }
 export type AvailabilityRuleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  coachUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  coachMembership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
 }
 export type AvailabilityRuleIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
-  coachUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  coachMembership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
 }
 
 export type $AvailabilityRulePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AvailabilityRule"
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
-    coachUser: Prisma.$UserPayload<ExtArgs>
+    coachMembership: Prisma.$MembershipPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1307,7 +1303,7 @@ readonly fields: AvailabilityRuleFieldRefs;
 export interface Prisma__AvailabilityRuleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  coachUser<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  coachMembership<T extends Prisma.MembershipDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipDefaultArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

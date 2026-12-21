@@ -40,6 +40,7 @@ export type WebhookEventMinAggregateOutputType = {
   eventId: string | null
   eventType: string | null
   resourceId: string | null
+  liveMode: boolean | null
   status: $Enums.WebhookStatus | null
   attemptCount: number | null
   lastAttemptAt: Date | null
@@ -56,6 +57,7 @@ export type WebhookEventMaxAggregateOutputType = {
   eventId: string | null
   eventType: string | null
   resourceId: string | null
+  liveMode: boolean | null
   status: $Enums.WebhookStatus | null
   attemptCount: number | null
   lastAttemptAt: Date | null
@@ -72,6 +74,7 @@ export type WebhookEventCountAggregateOutputType = {
   eventId: number
   eventType: number
   resourceId: number
+  liveMode: number
   status: number
   payload: number
   attemptCount: number
@@ -99,6 +102,7 @@ export type WebhookEventMinAggregateInputType = {
   eventId?: true
   eventType?: true
   resourceId?: true
+  liveMode?: true
   status?: true
   attemptCount?: true
   lastAttemptAt?: true
@@ -115,6 +119,7 @@ export type WebhookEventMaxAggregateInputType = {
   eventId?: true
   eventType?: true
   resourceId?: true
+  liveMode?: true
   status?: true
   attemptCount?: true
   lastAttemptAt?: true
@@ -131,6 +136,7 @@ export type WebhookEventCountAggregateInputType = {
   eventId?: true
   eventType?: true
   resourceId?: true
+  liveMode?: true
   status?: true
   payload?: true
   attemptCount?: true
@@ -235,6 +241,7 @@ export type WebhookEventGroupByOutputType = {
   eventId: string
   eventType: string
   resourceId: string | null
+  liveMode: boolean | null
   status: $Enums.WebhookStatus
   payload: runtime.JsonValue
   attemptCount: number
@@ -275,6 +282,7 @@ export type WebhookEventWhereInput = {
   eventId?: Prisma.StringFilter<"WebhookEvent"> | string
   eventType?: Prisma.StringFilter<"WebhookEvent"> | string
   resourceId?: Prisma.StringNullableFilter<"WebhookEvent"> | string | null
+  liveMode?: Prisma.BoolNullableFilter<"WebhookEvent"> | boolean | null
   status?: Prisma.EnumWebhookStatusFilter<"WebhookEvent"> | $Enums.WebhookStatus
   payload?: Prisma.JsonFilter<"WebhookEvent">
   attemptCount?: Prisma.IntFilter<"WebhookEvent"> | number
@@ -292,6 +300,7 @@ export type WebhookEventOrderByWithRelationInput = {
   eventId?: Prisma.SortOrder
   eventType?: Prisma.SortOrder
   resourceId?: Prisma.SortOrderInput | Prisma.SortOrder
+  liveMode?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   payload?: Prisma.SortOrder
   attemptCount?: Prisma.SortOrder
@@ -313,6 +322,7 @@ export type WebhookEventWhereUniqueInput = Prisma.AtLeast<{
   eventId?: Prisma.StringFilter<"WebhookEvent"> | string
   eventType?: Prisma.StringFilter<"WebhookEvent"> | string
   resourceId?: Prisma.StringNullableFilter<"WebhookEvent"> | string | null
+  liveMode?: Prisma.BoolNullableFilter<"WebhookEvent"> | boolean | null
   status?: Prisma.EnumWebhookStatusFilter<"WebhookEvent"> | $Enums.WebhookStatus
   payload?: Prisma.JsonFilter<"WebhookEvent">
   attemptCount?: Prisma.IntFilter<"WebhookEvent"> | number
@@ -330,6 +340,7 @@ export type WebhookEventOrderByWithAggregationInput = {
   eventId?: Prisma.SortOrder
   eventType?: Prisma.SortOrder
   resourceId?: Prisma.SortOrderInput | Prisma.SortOrder
+  liveMode?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   payload?: Prisma.SortOrder
   attemptCount?: Prisma.SortOrder
@@ -355,6 +366,7 @@ export type WebhookEventScalarWhereWithAggregatesInput = {
   eventId?: Prisma.StringWithAggregatesFilter<"WebhookEvent"> | string
   eventType?: Prisma.StringWithAggregatesFilter<"WebhookEvent"> | string
   resourceId?: Prisma.StringNullableWithAggregatesFilter<"WebhookEvent"> | string | null
+  liveMode?: Prisma.BoolNullableWithAggregatesFilter<"WebhookEvent"> | boolean | null
   status?: Prisma.EnumWebhookStatusWithAggregatesFilter<"WebhookEvent"> | $Enums.WebhookStatus
   payload?: Prisma.JsonWithAggregatesFilter<"WebhookEvent">
   attemptCount?: Prisma.IntWithAggregatesFilter<"WebhookEvent"> | number
@@ -372,6 +384,7 @@ export type WebhookEventCreateInput = {
   eventId: string
   eventType: string
   resourceId?: string | null
+  liveMode?: boolean | null
   status?: $Enums.WebhookStatus
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attemptCount?: number
@@ -389,6 +402,7 @@ export type WebhookEventUncheckedCreateInput = {
   eventId: string
   eventType: string
   resourceId?: string | null
+  liveMode?: boolean | null
   status?: $Enums.WebhookStatus
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attemptCount?: number
@@ -406,6 +420,7 @@ export type WebhookEventUpdateInput = {
   eventId?: Prisma.StringFieldUpdateOperationsInput | string
   eventType?: Prisma.StringFieldUpdateOperationsInput | string
   resourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  liveMode?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.EnumWebhookStatusFieldUpdateOperationsInput | $Enums.WebhookStatus
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -423,6 +438,7 @@ export type WebhookEventUncheckedUpdateInput = {
   eventId?: Prisma.StringFieldUpdateOperationsInput | string
   eventType?: Prisma.StringFieldUpdateOperationsInput | string
   resourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  liveMode?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.EnumWebhookStatusFieldUpdateOperationsInput | $Enums.WebhookStatus
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -440,6 +456,7 @@ export type WebhookEventCreateManyInput = {
   eventId: string
   eventType: string
   resourceId?: string | null
+  liveMode?: boolean | null
   status?: $Enums.WebhookStatus
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attemptCount?: number
@@ -457,6 +474,7 @@ export type WebhookEventUpdateManyMutationInput = {
   eventId?: Prisma.StringFieldUpdateOperationsInput | string
   eventType?: Prisma.StringFieldUpdateOperationsInput | string
   resourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  liveMode?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.EnumWebhookStatusFieldUpdateOperationsInput | $Enums.WebhookStatus
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -474,6 +492,7 @@ export type WebhookEventUncheckedUpdateManyInput = {
   eventId?: Prisma.StringFieldUpdateOperationsInput | string
   eventType?: Prisma.StringFieldUpdateOperationsInput | string
   resourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  liveMode?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   status?: Prisma.EnumWebhookStatusFieldUpdateOperationsInput | $Enums.WebhookStatus
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -496,6 +515,7 @@ export type WebhookEventCountOrderByAggregateInput = {
   eventId?: Prisma.SortOrder
   eventType?: Prisma.SortOrder
   resourceId?: Prisma.SortOrder
+  liveMode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   payload?: Prisma.SortOrder
   attemptCount?: Prisma.SortOrder
@@ -517,6 +537,7 @@ export type WebhookEventMaxOrderByAggregateInput = {
   eventId?: Prisma.SortOrder
   eventType?: Prisma.SortOrder
   resourceId?: Prisma.SortOrder
+  liveMode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   attemptCount?: Prisma.SortOrder
   lastAttemptAt?: Prisma.SortOrder
@@ -533,6 +554,7 @@ export type WebhookEventMinOrderByAggregateInput = {
   eventId?: Prisma.SortOrder
   eventType?: Prisma.SortOrder
   resourceId?: Prisma.SortOrder
+  liveMode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   attemptCount?: Prisma.SortOrder
   lastAttemptAt?: Prisma.SortOrder
@@ -547,6 +569,10 @@ export type WebhookEventSumOrderByAggregateInput = {
   attemptCount?: Prisma.SortOrder
 }
 
+export type NullableBoolFieldUpdateOperationsInput = {
+  set?: boolean | null
+}
+
 export type EnumWebhookStatusFieldUpdateOperationsInput = {
   set?: $Enums.WebhookStatus
 }
@@ -559,6 +585,7 @@ export type WebhookEventSelect<ExtArgs extends runtime.Types.Extensions.Internal
   eventId?: boolean
   eventType?: boolean
   resourceId?: boolean
+  liveMode?: boolean
   status?: boolean
   payload?: boolean
   attemptCount?: boolean
@@ -576,6 +603,7 @@ export type WebhookEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   eventId?: boolean
   eventType?: boolean
   resourceId?: boolean
+  liveMode?: boolean
   status?: boolean
   payload?: boolean
   attemptCount?: boolean
@@ -593,6 +621,7 @@ export type WebhookEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   eventId?: boolean
   eventType?: boolean
   resourceId?: boolean
+  liveMode?: boolean
   status?: boolean
   payload?: boolean
   attemptCount?: boolean
@@ -610,6 +639,7 @@ export type WebhookEventSelectScalar = {
   eventId?: boolean
   eventType?: boolean
   resourceId?: boolean
+  liveMode?: boolean
   status?: boolean
   payload?: boolean
   attemptCount?: boolean
@@ -621,7 +651,7 @@ export type WebhookEventSelectScalar = {
   updatedAt?: boolean
 }
 
-export type WebhookEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "provider" | "eventId" | "eventType" | "resourceId" | "status" | "payload" | "attemptCount" | "lastAttemptAt" | "processedAt" | "errorMessage" | "receivedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["webhookEvent"]>
+export type WebhookEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "provider" | "eventId" | "eventType" | "resourceId" | "liveMode" | "status" | "payload" | "attemptCount" | "lastAttemptAt" | "processedAt" | "errorMessage" | "receivedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["webhookEvent"]>
 
 export type $WebhookEventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "WebhookEvent"
@@ -632,6 +662,7 @@ export type $WebhookEventPayload<ExtArgs extends runtime.Types.Extensions.Intern
     eventId: string
     eventType: string
     resourceId: string | null
+    liveMode: boolean | null
     status: $Enums.WebhookStatus
     payload: runtime.JsonValue
     attemptCount: number
@@ -1069,6 +1100,7 @@ export interface WebhookEventFieldRefs {
   readonly eventId: Prisma.FieldRef<"WebhookEvent", 'String'>
   readonly eventType: Prisma.FieldRef<"WebhookEvent", 'String'>
   readonly resourceId: Prisma.FieldRef<"WebhookEvent", 'String'>
+  readonly liveMode: Prisma.FieldRef<"WebhookEvent", 'Boolean'>
   readonly status: Prisma.FieldRef<"WebhookEvent", 'WebhookStatus'>
   readonly payload: Prisma.FieldRef<"WebhookEvent", 'Json'>
   readonly attemptCount: Prisma.FieldRef<"WebhookEvent", 'Int'>

@@ -279,6 +279,7 @@ model User {
   status       UserStatus   @default(ACTIVE)
 
   memberships Membership[]
+  auditLogs   AuditLog[]
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
@@ -293,8 +294,6 @@ model User {
   createdTrainingPrograms TrainingProgram[] @relation("ProgramCreatedBy")
 
   assignedProgramAssignments ProgramAssignment[] @relation("ProgramAssignedBy")
-  availabilityRules          AvailabilityRule[]  @relation("AvailabilityRuleCoach")
-  coachedAppointments        Appointment[]       @relation("AppointmentCoach")
 
   @@index([status, createdAt])
   @@map("users")
@@ -322,6 +321,7 @@ model Organization {
 
   trainingPrograms TrainingProgram[]
   programVersions  ProgramVersion[]
+  auditLogs        AuditLog[]
 
   programAssignments ProgramAssignment[]
   workoutSessions    WorkoutSession[]
@@ -352,6 +352,9 @@ model Membership {
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   user         User         @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  availabilityRules   AvailabilityRule[] @relation("AvailabilityRuleCoachMembership")
+  coachedAppointments Appointment[]      @relation("AppointmentCoachMembership")
 
   // One membership per user within an organization.
   @@unique([organizationId, userId])
@@ -694,7 +697,8 @@ model AvailabilityRule {
   isActive Boolean @default(true) @map("is_active")
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  coachUser    User         @relation("AvailabilityRuleCoach", fields: [coachUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  coachMembership Membership @relation("AvailabilityRuleCoachMembership", fields: [organizationId, coachUserId], references: [organizationId, userId], onDelete: Restrict, onUpdate: Cascade)
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
@@ -721,9 +725,9 @@ model Appointment {
   notes              String? @db.Text
   cancellationReason String? @map("cancellation_reason") @db.Text
 
-  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  clientProfile ClientProfile @relation(fields: [organizationId, clientProfileId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
-  coachUser     User          @relation("AppointmentCoach", fields: [coachUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  organization    Organization  @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  clientProfile   ClientProfile @relation(fields: [organizationId, clientProfileId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+  coachMembership Membership    @relation("AppointmentCoachMembership", fields: [organizationId, coachUserId], references: [organizationId, userId], onDelete: Restrict, onUpdate: Cascade)
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
@@ -850,6 +854,8 @@ model WebhookEvent {
   eventType  String  @map("event_type") @db.VarChar(120)
   resourceId String? @map("resource_id") @db.VarChar(255)
 
+  liveMode Boolean? @map("live_mode")
+
   status WebhookStatus @default(RECEIVED)
 
   payload Json
@@ -870,4 +876,31 @@ model WebhookEvent {
   @@index([provider, eventType, receivedAt])
   @@index([resourceId])
   @@map("webhook_events")
+}
+
+model AuditLog {
+  id String @id @default(uuid()) @db.Uuid
+
+  organizationId String? @map("organization_id") @db.Uuid
+  actorUserId    String? @map("actor_user_id") @db.Uuid
+
+  action     String @db.VarChar(120)
+  entityType String @map("entity_type") @db.VarChar(100)
+  entityId   String @map("entity_id") @db.VarChar(255)
+
+  metadata Json?
+
+  ipAddress String? @map("ip_address") @db.VarChar(45)
+  userAgent String? @map("user_agent") @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  actor        User?         @relation(fields: [actorUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([organizationId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
 }

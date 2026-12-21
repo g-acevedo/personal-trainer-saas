@@ -256,7 +256,7 @@ export type AppointmentWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   clientProfile?: Prisma.XOR<Prisma.ClientProfileScalarRelationFilter, Prisma.ClientProfileWhereInput>
-  coachUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  coachMembership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
 }
 
 export type AppointmentOrderByWithRelationInput = {
@@ -276,7 +276,7 @@ export type AppointmentOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   clientProfile?: Prisma.ClientProfileOrderByWithRelationInput
-  coachUser?: Prisma.UserOrderByWithRelationInput
+  coachMembership?: Prisma.MembershipOrderByWithRelationInput
 }
 
 export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
@@ -299,7 +299,7 @@ export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   clientProfile?: Prisma.XOR<Prisma.ClientProfileScalarRelationFilter, Prisma.ClientProfileWhereInput>
-  coachUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  coachMembership?: Prisma.XOR<Prisma.MembershipScalarRelationFilter, Prisma.MembershipWhereInput>
 }, "id">
 
 export type AppointmentOrderByWithAggregationInput = {
@@ -356,7 +356,7 @@ export type AppointmentCreateInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutAppointmentsInput
   clientProfile: Prisma.ClientProfileCreateNestedOneWithoutAppointmentsInput
-  coachUser: Prisma.UserCreateNestedOneWithoutCoachedAppointmentsInput
+  coachMembership: Prisma.MembershipCreateNestedOneWithoutCoachedAppointmentsInput
 }
 
 export type AppointmentUncheckedCreateInput = {
@@ -390,7 +390,7 @@ export type AppointmentUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutAppointmentsNestedInput
   clientProfile?: Prisma.ClientProfileUpdateOneRequiredWithoutAppointmentsNestedInput
-  coachUser?: Prisma.UserUpdateOneRequiredWithoutCoachedAppointmentsNestedInput
+  coachMembership?: Prisma.MembershipUpdateOneRequiredWithoutCoachedAppointmentsNestedInput
 }
 
 export type AppointmentUncheckedUpdateInput = {
@@ -561,48 +561,6 @@ export type AppointmentUncheckedUpdateManyWithoutClientProfileNestedInput = {
   deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
 }
 
-export type AppointmentCreateNestedManyWithoutCoachUserInput = {
-  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutCoachUserInput, Prisma.AppointmentUncheckedCreateWithoutCoachUserInput> | Prisma.AppointmentCreateWithoutCoachUserInput[] | Prisma.AppointmentUncheckedCreateWithoutCoachUserInput[]
-  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutCoachUserInput | Prisma.AppointmentCreateOrConnectWithoutCoachUserInput[]
-  createMany?: Prisma.AppointmentCreateManyCoachUserInputEnvelope
-  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
-}
-
-export type AppointmentUncheckedCreateNestedManyWithoutCoachUserInput = {
-  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutCoachUserInput, Prisma.AppointmentUncheckedCreateWithoutCoachUserInput> | Prisma.AppointmentCreateWithoutCoachUserInput[] | Prisma.AppointmentUncheckedCreateWithoutCoachUserInput[]
-  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutCoachUserInput | Prisma.AppointmentCreateOrConnectWithoutCoachUserInput[]
-  createMany?: Prisma.AppointmentCreateManyCoachUserInputEnvelope
-  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
-}
-
-export type AppointmentUpdateManyWithoutCoachUserNestedInput = {
-  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutCoachUserInput, Prisma.AppointmentUncheckedCreateWithoutCoachUserInput> | Prisma.AppointmentCreateWithoutCoachUserInput[] | Prisma.AppointmentUncheckedCreateWithoutCoachUserInput[]
-  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutCoachUserInput | Prisma.AppointmentCreateOrConnectWithoutCoachUserInput[]
-  upsert?: Prisma.AppointmentUpsertWithWhereUniqueWithoutCoachUserInput | Prisma.AppointmentUpsertWithWhereUniqueWithoutCoachUserInput[]
-  createMany?: Prisma.AppointmentCreateManyCoachUserInputEnvelope
-  set?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
-  disconnect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
-  delete?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
-  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
-  update?: Prisma.AppointmentUpdateWithWhereUniqueWithoutCoachUserInput | Prisma.AppointmentUpdateWithWhereUniqueWithoutCoachUserInput[]
-  updateMany?: Prisma.AppointmentUpdateManyWithWhereWithoutCoachUserInput | Prisma.AppointmentUpdateManyWithWhereWithoutCoachUserInput[]
-  deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
-}
-
-export type AppointmentUncheckedUpdateManyWithoutCoachUserNestedInput = {
-  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutCoachUserInput, Prisma.AppointmentUncheckedCreateWithoutCoachUserInput> | Prisma.AppointmentCreateWithoutCoachUserInput[] | Prisma.AppointmentUncheckedCreateWithoutCoachUserInput[]
-  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutCoachUserInput | Prisma.AppointmentCreateOrConnectWithoutCoachUserInput[]
-  upsert?: Prisma.AppointmentUpsertWithWhereUniqueWithoutCoachUserInput | Prisma.AppointmentUpsertWithWhereUniqueWithoutCoachUserInput[]
-  createMany?: Prisma.AppointmentCreateManyCoachUserInputEnvelope
-  set?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
-  disconnect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
-  delete?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
-  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
-  update?: Prisma.AppointmentUpdateWithWhereUniqueWithoutCoachUserInput | Prisma.AppointmentUpdateWithWhereUniqueWithoutCoachUserInput[]
-  updateMany?: Prisma.AppointmentUpdateManyWithWhereWithoutCoachUserInput | Prisma.AppointmentUpdateManyWithWhereWithoutCoachUserInput[]
-  deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
-}
-
 export type AppointmentCreateNestedManyWithoutOrganizationInput = {
   create?: Prisma.XOR<Prisma.AppointmentCreateWithoutOrganizationInput, Prisma.AppointmentUncheckedCreateWithoutOrganizationInput> | Prisma.AppointmentCreateWithoutOrganizationInput[] | Prisma.AppointmentUncheckedCreateWithoutOrganizationInput[]
   connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutOrganizationInput | Prisma.AppointmentCreateOrConnectWithoutOrganizationInput[]
@@ -645,6 +603,48 @@ export type AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput = {
   deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
 }
 
+export type AppointmentCreateNestedManyWithoutCoachMembershipInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutCoachMembershipInput, Prisma.AppointmentUncheckedCreateWithoutCoachMembershipInput> | Prisma.AppointmentCreateWithoutCoachMembershipInput[] | Prisma.AppointmentUncheckedCreateWithoutCoachMembershipInput[]
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutCoachMembershipInput | Prisma.AppointmentCreateOrConnectWithoutCoachMembershipInput[]
+  createMany?: Prisma.AppointmentCreateManyCoachMembershipInputEnvelope
+  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+}
+
+export type AppointmentUncheckedCreateNestedManyWithoutCoachMembershipInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutCoachMembershipInput, Prisma.AppointmentUncheckedCreateWithoutCoachMembershipInput> | Prisma.AppointmentCreateWithoutCoachMembershipInput[] | Prisma.AppointmentUncheckedCreateWithoutCoachMembershipInput[]
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutCoachMembershipInput | Prisma.AppointmentCreateOrConnectWithoutCoachMembershipInput[]
+  createMany?: Prisma.AppointmentCreateManyCoachMembershipInputEnvelope
+  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+}
+
+export type AppointmentUpdateManyWithoutCoachMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutCoachMembershipInput, Prisma.AppointmentUncheckedCreateWithoutCoachMembershipInput> | Prisma.AppointmentCreateWithoutCoachMembershipInput[] | Prisma.AppointmentUncheckedCreateWithoutCoachMembershipInput[]
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutCoachMembershipInput | Prisma.AppointmentCreateOrConnectWithoutCoachMembershipInput[]
+  upsert?: Prisma.AppointmentUpsertWithWhereUniqueWithoutCoachMembershipInput | Prisma.AppointmentUpsertWithWhereUniqueWithoutCoachMembershipInput[]
+  createMany?: Prisma.AppointmentCreateManyCoachMembershipInputEnvelope
+  set?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  disconnect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  delete?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  update?: Prisma.AppointmentUpdateWithWhereUniqueWithoutCoachMembershipInput | Prisma.AppointmentUpdateWithWhereUniqueWithoutCoachMembershipInput[]
+  updateMany?: Prisma.AppointmentUpdateManyWithWhereWithoutCoachMembershipInput | Prisma.AppointmentUpdateManyWithWhereWithoutCoachMembershipInput[]
+  deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
+}
+
+export type AppointmentUncheckedUpdateManyWithoutCoachMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.AppointmentCreateWithoutCoachMembershipInput, Prisma.AppointmentUncheckedCreateWithoutCoachMembershipInput> | Prisma.AppointmentCreateWithoutCoachMembershipInput[] | Prisma.AppointmentUncheckedCreateWithoutCoachMembershipInput[]
+  connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutCoachMembershipInput | Prisma.AppointmentCreateOrConnectWithoutCoachMembershipInput[]
+  upsert?: Prisma.AppointmentUpsertWithWhereUniqueWithoutCoachMembershipInput | Prisma.AppointmentUpsertWithWhereUniqueWithoutCoachMembershipInput[]
+  createMany?: Prisma.AppointmentCreateManyCoachMembershipInputEnvelope
+  set?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  disconnect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  delete?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  connect?: Prisma.AppointmentWhereUniqueInput | Prisma.AppointmentWhereUniqueInput[]
+  update?: Prisma.AppointmentUpdateWithWhereUniqueWithoutCoachMembershipInput | Prisma.AppointmentUpdateWithWhereUniqueWithoutCoachMembershipInput[]
+  updateMany?: Prisma.AppointmentUpdateManyWithWhereWithoutCoachMembershipInput | Prisma.AppointmentUpdateManyWithWhereWithoutCoachMembershipInput[]
+  deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
+}
+
 export type EnumAppointmentStatusFieldUpdateOperationsInput = {
   set?: $Enums.AppointmentStatus
 }
@@ -666,7 +666,7 @@ export type AppointmentCreateWithoutClientProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutAppointmentsInput
-  coachUser: Prisma.UserCreateNestedOneWithoutCoachedAppointmentsInput
+  coachMembership: Prisma.MembershipCreateNestedOneWithoutCoachedAppointmentsInput
 }
 
 export type AppointmentUncheckedCreateWithoutClientProfileInput = {
@@ -730,64 +730,6 @@ export type AppointmentScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Appointment"> | Date | string
 }
 
-export type AppointmentCreateWithoutCoachUserInput = {
-  id?: string
-  startsAt: Date | string
-  endsAt: Date | string
-  status?: $Enums.AppointmentStatus
-  modality: $Enums.AppointmentModality
-  meetingUrl?: string | null
-  location?: string | null
-  notes?: string | null
-  cancellationReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  organization: Prisma.OrganizationCreateNestedOneWithoutAppointmentsInput
-  clientProfile: Prisma.ClientProfileCreateNestedOneWithoutAppointmentsInput
-}
-
-export type AppointmentUncheckedCreateWithoutCoachUserInput = {
-  id?: string
-  organizationId: string
-  clientProfileId: string
-  startsAt: Date | string
-  endsAt: Date | string
-  status?: $Enums.AppointmentStatus
-  modality: $Enums.AppointmentModality
-  meetingUrl?: string | null
-  location?: string | null
-  notes?: string | null
-  cancellationReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type AppointmentCreateOrConnectWithoutCoachUserInput = {
-  where: Prisma.AppointmentWhereUniqueInput
-  create: Prisma.XOR<Prisma.AppointmentCreateWithoutCoachUserInput, Prisma.AppointmentUncheckedCreateWithoutCoachUserInput>
-}
-
-export type AppointmentCreateManyCoachUserInputEnvelope = {
-  data: Prisma.AppointmentCreateManyCoachUserInput | Prisma.AppointmentCreateManyCoachUserInput[]
-  skipDuplicates?: boolean
-}
-
-export type AppointmentUpsertWithWhereUniqueWithoutCoachUserInput = {
-  where: Prisma.AppointmentWhereUniqueInput
-  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutCoachUserInput, Prisma.AppointmentUncheckedUpdateWithoutCoachUserInput>
-  create: Prisma.XOR<Prisma.AppointmentCreateWithoutCoachUserInput, Prisma.AppointmentUncheckedCreateWithoutCoachUserInput>
-}
-
-export type AppointmentUpdateWithWhereUniqueWithoutCoachUserInput = {
-  where: Prisma.AppointmentWhereUniqueInput
-  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutCoachUserInput, Prisma.AppointmentUncheckedUpdateWithoutCoachUserInput>
-}
-
-export type AppointmentUpdateManyWithWhereWithoutCoachUserInput = {
-  where: Prisma.AppointmentScalarWhereInput
-  data: Prisma.XOR<Prisma.AppointmentUpdateManyMutationInput, Prisma.AppointmentUncheckedUpdateManyWithoutCoachUserInput>
-}
-
 export type AppointmentCreateWithoutOrganizationInput = {
   id?: string
   startsAt: Date | string
@@ -801,7 +743,7 @@ export type AppointmentCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   clientProfile: Prisma.ClientProfileCreateNestedOneWithoutAppointmentsInput
-  coachUser: Prisma.UserCreateNestedOneWithoutCoachedAppointmentsInput
+  coachMembership: Prisma.MembershipCreateNestedOneWithoutCoachedAppointmentsInput
 }
 
 export type AppointmentUncheckedCreateWithoutOrganizationInput = {
@@ -846,6 +788,63 @@ export type AppointmentUpdateManyWithWhereWithoutOrganizationInput = {
   data: Prisma.XOR<Prisma.AppointmentUpdateManyMutationInput, Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationInput>
 }
 
+export type AppointmentCreateWithoutCoachMembershipInput = {
+  id?: string
+  startsAt: Date | string
+  endsAt: Date | string
+  status?: $Enums.AppointmentStatus
+  modality: $Enums.AppointmentModality
+  meetingUrl?: string | null
+  location?: string | null
+  notes?: string | null
+  cancellationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutAppointmentsInput
+  clientProfile: Prisma.ClientProfileCreateNestedOneWithoutAppointmentsInput
+}
+
+export type AppointmentUncheckedCreateWithoutCoachMembershipInput = {
+  id?: string
+  clientProfileId: string
+  startsAt: Date | string
+  endsAt: Date | string
+  status?: $Enums.AppointmentStatus
+  modality: $Enums.AppointmentModality
+  meetingUrl?: string | null
+  location?: string | null
+  notes?: string | null
+  cancellationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AppointmentCreateOrConnectWithoutCoachMembershipInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutCoachMembershipInput, Prisma.AppointmentUncheckedCreateWithoutCoachMembershipInput>
+}
+
+export type AppointmentCreateManyCoachMembershipInputEnvelope = {
+  data: Prisma.AppointmentCreateManyCoachMembershipInput | Prisma.AppointmentCreateManyCoachMembershipInput[]
+  skipDuplicates?: boolean
+}
+
+export type AppointmentUpsertWithWhereUniqueWithoutCoachMembershipInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AppointmentUpdateWithoutCoachMembershipInput, Prisma.AppointmentUncheckedUpdateWithoutCoachMembershipInput>
+  create: Prisma.XOR<Prisma.AppointmentCreateWithoutCoachMembershipInput, Prisma.AppointmentUncheckedCreateWithoutCoachMembershipInput>
+}
+
+export type AppointmentUpdateWithWhereUniqueWithoutCoachMembershipInput = {
+  where: Prisma.AppointmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateWithoutCoachMembershipInput, Prisma.AppointmentUncheckedUpdateWithoutCoachMembershipInput>
+}
+
+export type AppointmentUpdateManyWithWhereWithoutCoachMembershipInput = {
+  where: Prisma.AppointmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AppointmentUpdateManyMutationInput, Prisma.AppointmentUncheckedUpdateManyWithoutCoachMembershipInput>
+}
+
 export type AppointmentCreateManyClientProfileInput = {
   id?: string
   coachUserId: string
@@ -874,7 +873,7 @@ export type AppointmentUpdateWithoutClientProfileInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutAppointmentsNestedInput
-  coachUser?: Prisma.UserUpdateOneRequiredWithoutCoachedAppointmentsNestedInput
+  coachMembership?: Prisma.MembershipUpdateOneRequiredWithoutCoachedAppointmentsNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutClientProfileInput = {
@@ -895,70 +894,6 @@ export type AppointmentUncheckedUpdateWithoutClientProfileInput = {
 export type AppointmentUncheckedUpdateManyWithoutClientProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   coachUserId?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
-  modality?: Prisma.EnumAppointmentModalityFieldUpdateOperationsInput | $Enums.AppointmentModality
-  meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type AppointmentCreateManyCoachUserInput = {
-  id?: string
-  organizationId: string
-  clientProfileId: string
-  startsAt: Date | string
-  endsAt: Date | string
-  status?: $Enums.AppointmentStatus
-  modality: $Enums.AppointmentModality
-  meetingUrl?: string | null
-  location?: string | null
-  notes?: string | null
-  cancellationReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type AppointmentUpdateWithoutCoachUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
-  modality?: Prisma.EnumAppointmentModalityFieldUpdateOperationsInput | $Enums.AppointmentModality
-  meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutAppointmentsNestedInput
-  clientProfile?: Prisma.ClientProfileUpdateOneRequiredWithoutAppointmentsNestedInput
-}
-
-export type AppointmentUncheckedUpdateWithoutCoachUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  clientProfileId?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
-  modality?: Prisma.EnumAppointmentModalityFieldUpdateOperationsInput | $Enums.AppointmentModality
-  meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type AppointmentUncheckedUpdateManyWithoutCoachUserInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  clientProfileId?: Prisma.StringFieldUpdateOperationsInput | string
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
@@ -1000,7 +935,7 @@ export type AppointmentUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientProfile?: Prisma.ClientProfileUpdateOneRequiredWithoutAppointmentsNestedInput
-  coachUser?: Prisma.UserUpdateOneRequiredWithoutCoachedAppointmentsNestedInput
+  coachMembership?: Prisma.MembershipUpdateOneRequiredWithoutCoachedAppointmentsNestedInput
 }
 
 export type AppointmentUncheckedUpdateWithoutOrganizationInput = {
@@ -1035,6 +970,67 @@ export type AppointmentUncheckedUpdateManyWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type AppointmentCreateManyCoachMembershipInput = {
+  id?: string
+  clientProfileId: string
+  startsAt: Date | string
+  endsAt: Date | string
+  status?: $Enums.AppointmentStatus
+  modality: $Enums.AppointmentModality
+  meetingUrl?: string | null
+  location?: string | null
+  notes?: string | null
+  cancellationReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AppointmentUpdateWithoutCoachMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  modality?: Prisma.EnumAppointmentModalityFieldUpdateOperationsInput | $Enums.AppointmentModality
+  meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutAppointmentsNestedInput
+  clientProfile?: Prisma.ClientProfileUpdateOneRequiredWithoutAppointmentsNestedInput
+}
+
+export type AppointmentUncheckedUpdateWithoutCoachMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  modality?: Prisma.EnumAppointmentModalityFieldUpdateOperationsInput | $Enums.AppointmentModality
+  meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AppointmentUncheckedUpdateManyWithoutCoachMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAppointmentStatusFieldUpdateOperationsInput | $Enums.AppointmentStatus
+  modality?: Prisma.EnumAppointmentModalityFieldUpdateOperationsInput | $Enums.AppointmentModality
+  meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1054,7 +1050,7 @@ export type AppointmentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   clientProfile?: boolean | Prisma.ClientProfileDefaultArgs<ExtArgs>
-  coachUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  coachMembership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["appointment"]>
 
 export type AppointmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1074,7 +1070,7 @@ export type AppointmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   clientProfile?: boolean | Prisma.ClientProfileDefaultArgs<ExtArgs>
-  coachUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  coachMembership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["appointment"]>
 
 export type AppointmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1094,7 +1090,7 @@ export type AppointmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   clientProfile?: boolean | Prisma.ClientProfileDefaultArgs<ExtArgs>
-  coachUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  coachMembership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["appointment"]>
 
 export type AppointmentSelectScalar = {
@@ -1118,17 +1114,17 @@ export type AppointmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type AppointmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   clientProfile?: boolean | Prisma.ClientProfileDefaultArgs<ExtArgs>
-  coachUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  coachMembership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
 }
 export type AppointmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   clientProfile?: boolean | Prisma.ClientProfileDefaultArgs<ExtArgs>
-  coachUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  coachMembership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
 }
 export type AppointmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   clientProfile?: boolean | Prisma.ClientProfileDefaultArgs<ExtArgs>
-  coachUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  coachMembership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>
 }
 
 export type $AppointmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1136,7 +1132,7 @@ export type $AppointmentPayload<ExtArgs extends runtime.Types.Extensions.Interna
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
     clientProfile: Prisma.$ClientProfilePayload<ExtArgs>
-    coachUser: Prisma.$UserPayload<ExtArgs>
+    coachMembership: Prisma.$MembershipPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1549,7 +1545,7 @@ export interface Prisma__AppointmentClient<T, Null = never, ExtArgs extends runt
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   clientProfile<T extends Prisma.ClientProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClientProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__ClientProfileClient<runtime.Types.Result.GetResult<Prisma.$ClientProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  coachUser<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  coachMembership<T extends Prisma.MembershipDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MembershipDefaultArgs<ExtArgs>>): Prisma.Prisma__MembershipClient<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

@@ -199,6 +199,7 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
   clientProfiles?: Prisma.ClientProfileListRelationFilter
   createdInvitations?: Prisma.ClientInvitationListRelationFilter
   acceptedInvitations?: Prisma.ClientInvitationListRelationFilter
@@ -206,8 +207,6 @@ export type UserWhereInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinListRelationFilter
   createdTrainingPrograms?: Prisma.TrainingProgramListRelationFilter
   assignedProgramAssignments?: Prisma.ProgramAssignmentListRelationFilter
-  availabilityRules?: Prisma.AvailabilityRuleListRelationFilter
-  coachedAppointments?: Prisma.AppointmentListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -219,6 +218,7 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
+  auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   clientProfiles?: Prisma.ClientProfileOrderByRelationAggregateInput
   createdInvitations?: Prisma.ClientInvitationOrderByRelationAggregateInput
   acceptedInvitations?: Prisma.ClientInvitationOrderByRelationAggregateInput
@@ -226,8 +226,6 @@ export type UserOrderByWithRelationInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinOrderByRelationAggregateInput
   createdTrainingPrograms?: Prisma.TrainingProgramOrderByRelationAggregateInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentOrderByRelationAggregateInput
-  availabilityRules?: Prisma.AvailabilityRuleOrderByRelationAggregateInput
-  coachedAppointments?: Prisma.AppointmentOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -242,6 +240,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
   clientProfiles?: Prisma.ClientProfileListRelationFilter
   createdInvitations?: Prisma.ClientInvitationListRelationFilter
   acceptedInvitations?: Prisma.ClientInvitationListRelationFilter
@@ -249,8 +248,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdProgressCheckins?: Prisma.ProgressCheckinListRelationFilter
   createdTrainingPrograms?: Prisma.TrainingProgramListRelationFilter
   assignedProgramAssignments?: Prisma.ProgramAssignmentListRelationFilter
-  availabilityRules?: Prisma.AvailabilityRuleListRelationFilter
-  coachedAppointments?: Prisma.AppointmentListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -288,6 +285,7 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutAcceptedByUserInput
@@ -295,8 +293,6 @@ export type UserCreateInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -308,6 +304,7 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
@@ -315,8 +312,6 @@ export type UserUncheckedCreateInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserUpdateInput = {
@@ -328,6 +323,7 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUpdateManyWithoutAcceptedByUserNestedInput
@@ -335,8 +331,6 @@ export type UserUpdateInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -348,6 +342,7 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
@@ -355,8 +350,6 @@ export type UserUncheckedUpdateInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -557,32 +550,20 @@ export type UserUpdateOneWithoutCreatedProgressCheckinsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedProgressCheckinsInput, Prisma.UserUpdateWithoutCreatedProgressCheckinsInput>, Prisma.UserUncheckedUpdateWithoutCreatedProgressCheckinsInput>
 }
 
-export type UserCreateNestedOneWithoutAvailabilityRulesInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutAvailabilityRulesInput, Prisma.UserUncheckedCreateWithoutAvailabilityRulesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAvailabilityRulesInput
+export type UserCreateNestedOneWithoutAuditLogsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutAvailabilityRulesNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutAvailabilityRulesInput, Prisma.UserUncheckedCreateWithoutAvailabilityRulesInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAvailabilityRulesInput
-  upsert?: Prisma.UserUpsertWithoutAvailabilityRulesInput
+export type UserUpdateOneWithoutAuditLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsInput
+  upsert?: Prisma.UserUpsertWithoutAuditLogsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAvailabilityRulesInput, Prisma.UserUpdateWithoutAvailabilityRulesInput>, Prisma.UserUncheckedUpdateWithoutAvailabilityRulesInput>
-}
-
-export type UserCreateNestedOneWithoutCoachedAppointmentsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutCoachedAppointmentsInput, Prisma.UserUncheckedCreateWithoutCoachedAppointmentsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCoachedAppointmentsInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutCoachedAppointmentsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutCoachedAppointmentsInput, Prisma.UserUncheckedCreateWithoutCoachedAppointmentsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCoachedAppointmentsInput
-  upsert?: Prisma.UserUpsertWithoutCoachedAppointmentsInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCoachedAppointmentsInput, Prisma.UserUpdateWithoutCoachedAppointmentsInput>, Prisma.UserUncheckedUpdateWithoutCoachedAppointmentsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
 
 export type UserCreateWithoutClientProfilesInput = {
@@ -594,14 +575,13 @@ export type UserCreateWithoutClientProfilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   createdInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutAcceptedByUserInput
   createdExercises?: Prisma.ExerciseCreateNestedManyWithoutCreatedByUserInput
   createdProgressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserUncheckedCreateWithoutClientProfilesInput = {
@@ -613,14 +593,13 @@ export type UserUncheckedCreateWithoutClientProfilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   createdInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
   createdExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserCreateOrConnectWithoutClientProfilesInput = {
@@ -648,14 +627,13 @@ export type UserUpdateWithoutClientProfilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   createdInvitations?: Prisma.ClientInvitationUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUpdateManyWithoutAcceptedByUserNestedInput
   createdExercises?: Prisma.ExerciseUpdateManyWithoutCreatedByUserNestedInput
   createdProgressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClientProfilesInput = {
@@ -667,14 +645,13 @@ export type UserUncheckedUpdateWithoutClientProfilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   createdInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
   createdExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserCreateWithoutCreatedInvitationsInput = {
@@ -686,14 +663,13 @@ export type UserCreateWithoutCreatedInvitationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutUserInput
   acceptedInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutAcceptedByUserInput
   createdExercises?: Prisma.ExerciseCreateNestedManyWithoutCreatedByUserInput
   createdProgressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedInvitationsInput = {
@@ -705,14 +681,13 @@ export type UserUncheckedCreateWithoutCreatedInvitationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutUserInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
   createdExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedInvitationsInput = {
@@ -729,14 +704,13 @@ export type UserCreateWithoutAcceptedInvitationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutCreatedByUserInput
   createdExercises?: Prisma.ExerciseCreateNestedManyWithoutCreatedByUserInput
   createdProgressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserUncheckedCreateWithoutAcceptedInvitationsInput = {
@@ -748,14 +722,13 @@ export type UserUncheckedCreateWithoutAcceptedInvitationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserCreateOrConnectWithoutAcceptedInvitationsInput = {
@@ -783,14 +756,13 @@ export type UserUpdateWithoutCreatedInvitationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUpdateManyWithoutUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUpdateManyWithoutAcceptedByUserNestedInput
   createdExercises?: Prisma.ExerciseUpdateManyWithoutCreatedByUserNestedInput
   createdProgressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedInvitationsInput = {
@@ -802,14 +774,13 @@ export type UserUncheckedUpdateWithoutCreatedInvitationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
   createdExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserUpsertWithoutAcceptedInvitationsInput = {
@@ -832,14 +803,13 @@ export type UserUpdateWithoutAcceptedInvitationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUpdateManyWithoutCreatedByUserNestedInput
   createdExercises?: Prisma.ExerciseUpdateManyWithoutCreatedByUserNestedInput
   createdProgressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAcceptedInvitationsInput = {
@@ -851,14 +821,13 @@ export type UserUncheckedUpdateWithoutAcceptedInvitationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserCreateWithoutMembershipsInput = {
@@ -869,6 +838,7 @@ export type UserCreateWithoutMembershipsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutAcceptedByUserInput
@@ -876,8 +846,6 @@ export type UserCreateWithoutMembershipsInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -888,6 +856,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
@@ -895,8 +864,6 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -923,6 +890,7 @@ export type UserUpdateWithoutMembershipsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUpdateManyWithoutAcceptedByUserNestedInput
@@ -930,8 +898,6 @@ export type UserUpdateWithoutMembershipsInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -942,6 +908,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
@@ -949,8 +916,6 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserCreateWithoutCreatedExercisesInput = {
@@ -962,14 +927,13 @@ export type UserCreateWithoutCreatedExercisesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutAcceptedByUserInput
   createdProgressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedExercisesInput = {
@@ -981,14 +945,13 @@ export type UserUncheckedCreateWithoutCreatedExercisesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedExercisesInput = {
@@ -1016,14 +979,13 @@ export type UserUpdateWithoutCreatedExercisesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUpdateManyWithoutAcceptedByUserNestedInput
   createdProgressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedExercisesInput = {
@@ -1035,14 +997,13 @@ export type UserUncheckedUpdateWithoutCreatedExercisesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserCreateWithoutCreatedTrainingProgramsInput = {
@@ -1054,14 +1015,13 @@ export type UserCreateWithoutCreatedTrainingProgramsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutAcceptedByUserInput
   createdExercises?: Prisma.ExerciseCreateNestedManyWithoutCreatedByUserInput
   createdProgressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTrainingProgramsInput = {
@@ -1073,14 +1033,13 @@ export type UserUncheckedCreateWithoutCreatedTrainingProgramsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
   createdExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTrainingProgramsInput = {
@@ -1108,14 +1067,13 @@ export type UserUpdateWithoutCreatedTrainingProgramsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUpdateManyWithoutAcceptedByUserNestedInput
   createdExercises?: Prisma.ExerciseUpdateManyWithoutCreatedByUserNestedInput
   createdProgressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTrainingProgramsInput = {
@@ -1127,14 +1085,13 @@ export type UserUncheckedUpdateWithoutCreatedTrainingProgramsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
   createdExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserCreateWithoutAssignedProgramAssignmentsInput = {
@@ -1146,14 +1103,13 @@ export type UserCreateWithoutAssignedProgramAssignmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutAcceptedByUserInput
   createdExercises?: Prisma.ExerciseCreateNestedManyWithoutCreatedByUserInput
   createdProgressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutCreatedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedProgramAssignmentsInput = {
@@ -1165,14 +1121,13 @@ export type UserUncheckedCreateWithoutAssignedProgramAssignmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
   createdExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutCreatedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedProgramAssignmentsInput = {
@@ -1200,14 +1155,13 @@ export type UserUpdateWithoutAssignedProgramAssignmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUpdateManyWithoutAcceptedByUserNestedInput
   createdExercises?: Prisma.ExerciseUpdateManyWithoutCreatedByUserNestedInput
   createdProgressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutCreatedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedProgramAssignmentsInput = {
@@ -1219,14 +1173,13 @@ export type UserUncheckedUpdateWithoutAssignedProgramAssignmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
   createdExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutCreatedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserCreateWithoutCreatedProgressCheckinsInput = {
@@ -1238,14 +1191,13 @@ export type UserCreateWithoutCreatedProgressCheckinsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutAcceptedByUserInput
   createdExercises?: Prisma.ExerciseCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedProgressCheckinsInput = {
@@ -1257,14 +1209,13 @@ export type UserUncheckedCreateWithoutCreatedProgressCheckinsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutUserInput
   createdInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutCreatedByUserInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
   createdExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutCoachUserInput
-  coachedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCoachUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedProgressCheckinsInput = {
@@ -1292,14 +1243,13 @@ export type UserUpdateWithoutCreatedProgressCheckinsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUpdateManyWithoutAcceptedByUserNestedInput
   createdExercises?: Prisma.ExerciseUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUpdateManyWithoutCoachUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedProgressCheckinsInput = {
@@ -1311,17 +1261,16 @@ export type UserUncheckedUpdateWithoutCreatedProgressCheckinsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutUserNestedInput
   createdInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutCreatedByUserNestedInput
   acceptedInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
   createdExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutCoachUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCoachUserNestedInput
 }
 
-export type UserCreateWithoutAvailabilityRulesInput = {
+export type UserCreateWithoutAuditLogsInput = {
   id?: string
   email: string
   name?: string | null
@@ -1337,10 +1286,9 @@ export type UserCreateWithoutAvailabilityRulesInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutAssignedByUserInput
-  coachedAppointments?: Prisma.AppointmentCreateNestedManyWithoutCoachUserInput
 }
 
-export type UserUncheckedCreateWithoutAvailabilityRulesInput = {
+export type UserUncheckedCreateWithoutAuditLogsInput = {
   id?: string
   email: string
   name?: string | null
@@ -1356,26 +1304,25 @@ export type UserUncheckedCreateWithoutAvailabilityRulesInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutCreatedByUserInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutCreatedByUserInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutAssignedByUserInput
-  coachedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutCoachUserInput
 }
 
-export type UserCreateOrConnectWithoutAvailabilityRulesInput = {
+export type UserCreateOrConnectWithoutAuditLogsInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutAvailabilityRulesInput, Prisma.UserUncheckedCreateWithoutAvailabilityRulesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
 }
 
-export type UserUpsertWithoutAvailabilityRulesInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutAvailabilityRulesInput, Prisma.UserUncheckedUpdateWithoutAvailabilityRulesInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutAvailabilityRulesInput, Prisma.UserUncheckedCreateWithoutAvailabilityRulesInput>
+export type UserUpsertWithoutAuditLogsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuditLogsInput, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutAvailabilityRulesInput = {
+export type UserUpdateToOneWithWhereWithoutAuditLogsInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutAvailabilityRulesInput, Prisma.UserUncheckedUpdateWithoutAvailabilityRulesInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuditLogsInput, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
 
-export type UserUpdateWithoutAvailabilityRulesInput = {
+export type UserUpdateWithoutAuditLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1391,10 +1338,9 @@ export type UserUpdateWithoutAvailabilityRulesInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutAssignedByUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUpdateManyWithoutCoachUserNestedInput
 }
 
-export type UserUncheckedUpdateWithoutAvailabilityRulesInput = {
+export type UserUncheckedUpdateWithoutAuditLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1410,99 +1356,6 @@ export type UserUncheckedUpdateWithoutAvailabilityRulesInput = {
   createdProgressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutCreatedByUserNestedInput
   createdTrainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutCreatedByUserNestedInput
   assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutAssignedByUserNestedInput
-  coachedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutCoachUserNestedInput
-}
-
-export type UserCreateWithoutCoachedAppointmentsInput = {
-  id?: string
-  email: string
-  name?: string | null
-  platformRole?: $Enums.PlatformRole
-  status?: $Enums.UserStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
-  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutUserInput
-  createdInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutCreatedByUserInput
-  acceptedInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutAcceptedByUserInput
-  createdExercises?: Prisma.ExerciseCreateNestedManyWithoutCreatedByUserInput
-  createdProgressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutCreatedByUserInput
-  createdTrainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutCreatedByUserInput
-  assignedProgramAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutCoachUserInput
-}
-
-export type UserUncheckedCreateWithoutCoachedAppointmentsInput = {
-  id?: string
-  email: string
-  name?: string | null
-  platformRole?: $Enums.PlatformRole
-  status?: $Enums.UserStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
-  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutUserInput
-  createdInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutCreatedByUserInput
-  acceptedInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutAcceptedByUserInput
-  createdExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutCreatedByUserInput
-  createdProgressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutCreatedByUserInput
-  createdTrainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutCreatedByUserInput
-  assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutAssignedByUserInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutCoachUserInput
-}
-
-export type UserCreateOrConnectWithoutCoachedAppointmentsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutCoachedAppointmentsInput, Prisma.UserUncheckedCreateWithoutCoachedAppointmentsInput>
-}
-
-export type UserUpsertWithoutCoachedAppointmentsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutCoachedAppointmentsInput, Prisma.UserUncheckedUpdateWithoutCoachedAppointmentsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutCoachedAppointmentsInput, Prisma.UserUncheckedCreateWithoutCoachedAppointmentsInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutCoachedAppointmentsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutCoachedAppointmentsInput, Prisma.UserUncheckedUpdateWithoutCoachedAppointmentsInput>
-}
-
-export type UserUpdateWithoutCoachedAppointmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  platformRole?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
-  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutUserNestedInput
-  createdInvitations?: Prisma.ClientInvitationUpdateManyWithoutCreatedByUserNestedInput
-  acceptedInvitations?: Prisma.ClientInvitationUpdateManyWithoutAcceptedByUserNestedInput
-  createdExercises?: Prisma.ExerciseUpdateManyWithoutCreatedByUserNestedInput
-  createdProgressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutCreatedByUserNestedInput
-  createdTrainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutCreatedByUserNestedInput
-  assignedProgramAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutCoachUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutCoachedAppointmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  platformRole?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
-  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutUserNestedInput
-  createdInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutCreatedByUserNestedInput
-  acceptedInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutAcceptedByUserNestedInput
-  createdExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutCreatedByUserNestedInput
-  createdProgressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutCreatedByUserNestedInput
-  createdTrainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutCreatedByUserNestedInput
-  assignedProgramAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutAssignedByUserNestedInput
-  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutCoachUserNestedInput
 }
 
 
@@ -1512,6 +1365,7 @@ export type UserUncheckedUpdateWithoutCoachedAppointmentsInput = {
 
 export type UserCountOutputType = {
   memberships: number
+  auditLogs: number
   clientProfiles: number
   createdInvitations: number
   acceptedInvitations: number
@@ -1519,12 +1373,11 @@ export type UserCountOutputType = {
   createdProgressCheckins: number
   createdTrainingPrograms: number
   assignedProgramAssignments: number
-  availabilityRules: number
-  coachedAppointments: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
+  auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   clientProfiles?: boolean | UserCountOutputTypeCountClientProfilesArgs
   createdInvitations?: boolean | UserCountOutputTypeCountCreatedInvitationsArgs
   acceptedInvitations?: boolean | UserCountOutputTypeCountAcceptedInvitationsArgs
@@ -1532,8 +1385,6 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   createdProgressCheckins?: boolean | UserCountOutputTypeCountCreatedProgressCheckinsArgs
   createdTrainingPrograms?: boolean | UserCountOutputTypeCountCreatedTrainingProgramsArgs
   assignedProgramAssignments?: boolean | UserCountOutputTypeCountAssignedProgramAssignmentsArgs
-  availabilityRules?: boolean | UserCountOutputTypeCountAvailabilityRulesArgs
-  coachedAppointments?: boolean | UserCountOutputTypeCountCoachedAppointmentsArgs
 }
 
 /**
@@ -1551,6 +1402,13 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
  */
 export type UserCountOutputTypeCountMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MembershipWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditLogWhereInput
 }
 
 /**
@@ -1602,20 +1460,6 @@ export type UserCountOutputTypeCountAssignedProgramAssignmentsArgs<ExtArgs exten
   where?: Prisma.ProgramAssignmentWhereInput
 }
 
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountAvailabilityRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AvailabilityRuleWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountCoachedAppointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AppointmentWhereInput
-}
-
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1626,6 +1470,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   clientProfiles?: boolean | Prisma.User$clientProfilesArgs<ExtArgs>
   createdInvitations?: boolean | Prisma.User$createdInvitationsArgs<ExtArgs>
   acceptedInvitations?: boolean | Prisma.User$acceptedInvitationsArgs<ExtArgs>
@@ -1633,8 +1478,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdProgressCheckins?: boolean | Prisma.User$createdProgressCheckinsArgs<ExtArgs>
   createdTrainingPrograms?: boolean | Prisma.User$createdTrainingProgramsArgs<ExtArgs>
   assignedProgramAssignments?: boolean | Prisma.User$assignedProgramAssignmentsArgs<ExtArgs>
-  availabilityRules?: boolean | Prisma.User$availabilityRulesArgs<ExtArgs>
-  coachedAppointments?: boolean | Prisma.User$coachedAppointmentsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1671,6 +1514,7 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "platformRole" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   clientProfiles?: boolean | Prisma.User$clientProfilesArgs<ExtArgs>
   createdInvitations?: boolean | Prisma.User$createdInvitationsArgs<ExtArgs>
   acceptedInvitations?: boolean | Prisma.User$acceptedInvitationsArgs<ExtArgs>
@@ -1678,8 +1522,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdProgressCheckins?: boolean | Prisma.User$createdProgressCheckinsArgs<ExtArgs>
   createdTrainingPrograms?: boolean | Prisma.User$createdTrainingProgramsArgs<ExtArgs>
   assignedProgramAssignments?: boolean | Prisma.User$assignedProgramAssignmentsArgs<ExtArgs>
-  availabilityRules?: boolean | Prisma.User$availabilityRulesArgs<ExtArgs>
-  coachedAppointments?: boolean | Prisma.User$coachedAppointmentsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1689,6 +1531,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
+    auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     clientProfiles: Prisma.$ClientProfilePayload<ExtArgs>[]
     createdInvitations: Prisma.$ClientInvitationPayload<ExtArgs>[]
     acceptedInvitations: Prisma.$ClientInvitationPayload<ExtArgs>[]
@@ -1696,8 +1539,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdProgressCheckins: Prisma.$ProgressCheckinPayload<ExtArgs>[]
     createdTrainingPrograms: Prisma.$TrainingProgramPayload<ExtArgs>[]
     assignedProgramAssignments: Prisma.$ProgramAssignmentPayload<ExtArgs>[]
-    availabilityRules: Prisma.$AvailabilityRulePayload<ExtArgs>[]
-    coachedAppointments: Prisma.$AppointmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2102,6 +1943,7 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clientProfiles<T extends Prisma.User$clientProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$clientProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdInvitations<T extends Prisma.User$createdInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   acceptedInvitations<T extends Prisma.User$acceptedInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$acceptedInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2109,8 +1951,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   createdProgressCheckins<T extends Prisma.User$createdProgressCheckinsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdProgressCheckinsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgressCheckinPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdTrainingPrograms<T extends Prisma.User$createdTrainingProgramsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdTrainingProgramsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrainingProgramPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignedProgramAssignments<T extends Prisma.User$assignedProgramAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedProgramAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgramAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  availabilityRules<T extends Prisma.User$availabilityRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$availabilityRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AvailabilityRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  coachedAppointments<T extends Prisma.User$coachedAppointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$coachedAppointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2564,6 +2404,30 @@ export type User$membershipsArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * User.auditLogs
+ */
+export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditLog
+   */
+  select?: Prisma.AuditLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditLog
+   */
+  omit?: Prisma.AuditLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditLogInclude<ExtArgs> | null
+  where?: Prisma.AuditLogWhereInput
+  orderBy?: Prisma.AuditLogOrderByWithRelationInput | Prisma.AuditLogOrderByWithRelationInput[]
+  cursor?: Prisma.AuditLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
  * User.clientProfiles
  */
 export type User$clientProfilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2729,54 +2593,6 @@ export type User$assignedProgramAssignmentsArgs<ExtArgs extends runtime.Types.Ex
   take?: number
   skip?: number
   distinct?: Prisma.ProgramAssignmentScalarFieldEnum | Prisma.ProgramAssignmentScalarFieldEnum[]
-}
-
-/**
- * User.availabilityRules
- */
-export type User$availabilityRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AvailabilityRule
-   */
-  select?: Prisma.AvailabilityRuleSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the AvailabilityRule
-   */
-  omit?: Prisma.AvailabilityRuleOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AvailabilityRuleInclude<ExtArgs> | null
-  where?: Prisma.AvailabilityRuleWhereInput
-  orderBy?: Prisma.AvailabilityRuleOrderByWithRelationInput | Prisma.AvailabilityRuleOrderByWithRelationInput[]
-  cursor?: Prisma.AvailabilityRuleWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AvailabilityRuleScalarFieldEnum | Prisma.AvailabilityRuleScalarFieldEnum[]
-}
-
-/**
- * User.coachedAppointments
- */
-export type User$coachedAppointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Appointment
-   */
-  select?: Prisma.AppointmentSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Appointment
-   */
-  omit?: Prisma.AppointmentOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AppointmentInclude<ExtArgs> | null
-  where?: Prisma.AppointmentWhereInput
-  orderBy?: Prisma.AppointmentOrderByWithRelationInput | Prisma.AppointmentOrderByWithRelationInput[]
-  cursor?: Prisma.AppointmentWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.AppointmentScalarFieldEnum | Prisma.AppointmentScalarFieldEnum[]
 }
 
 /**

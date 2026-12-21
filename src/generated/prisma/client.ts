@@ -156,3 +156,8 @@ export type Payment = Prisma.PaymentModel
  * 
  */
 export type WebhookEvent = Prisma.WebhookEventModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
