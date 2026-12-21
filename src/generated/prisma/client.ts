@@ -66,3 +66,68 @@ export type Organization = Prisma.OrganizationModel
  * 
  */
 export type Membership = Prisma.MembershipModel
+/**
+ * Model Exercise
+ * 
+ */
+export type Exercise = Prisma.ExerciseModel
+/**
+ * Model TrainingProgram
+ * 
+ */
+export type TrainingProgram = Prisma.TrainingProgramModel
+/**
+ * Model ProgramVersion
+ * 
+ */
+export type ProgramVersion = Prisma.ProgramVersionModel
+/**
+ * Model ProgramWorkout
+ * 
+ */
+export type ProgramWorkout = Prisma.ProgramWorkoutModel
+/**
+ * Model ProgramExercise
+ * 
+ */
+export type ProgramExercise = Prisma.ProgramExerciseModel
+/**
+ * Model ProgramAssignment
+ * 
+ */
+export type ProgramAssignment = Prisma.ProgramAssignmentModel
+/**
+ * Model WorkoutSession
+ * 
+ */
+export type WorkoutSession = Prisma.WorkoutSessionModel
+/**
+ * Model ExerciseLog
+ * 
+ */
+export type ExerciseLog = Prisma.ExerciseLogModel
+/**
+ * Model SetLog
+ * 
+ */
+export type SetLog = Prisma.SetLogModel
+/**
+ * Model ProgressCheckin
+ * 
+ */
+export type ProgressCheckin = Prisma.ProgressCheckinModel
+/**
+ * Model Measurement
+ * 
+ */
+export type Measurement = Prisma.MeasurementModel
+/**
+ * Model AvailabilityRule
+ * 
+ */
+export type AvailabilityRule = Prisma.AvailabilityRuleModel
+/**
+ * Model Appointment
+ * 
+ */
+export type Appointment = Prisma.AppointmentModel

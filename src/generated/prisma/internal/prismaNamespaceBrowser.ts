@@ -55,7 +55,20 @@ export const ModelName = {
   ClientInvitation: 'ClientInvitation',
   User: 'User',
   Organization: 'Organization',
-  Membership: 'Membership'
+  Membership: 'Membership',
+  Exercise: 'Exercise',
+  TrainingProgram: 'TrainingProgram',
+  ProgramVersion: 'ProgramVersion',
+  ProgramWorkout: 'ProgramWorkout',
+  ProgramExercise: 'ProgramExercise',
+  ProgramAssignment: 'ProgramAssignment',
+  WorkoutSession: 'WorkoutSession',
+  ExerciseLog: 'ExerciseLog',
+  SetLog: 'SetLog',
+  ProgressCheckin: 'ProgressCheckin',
+  Measurement: 'Measurement',
+  AvailabilityRule: 'AvailabilityRule',
+  Appointment: 'Appointment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -148,6 +161,226 @@ export const MembershipScalarFieldEnum = {
 } as const
 
 export type MembershipScalarFieldEnum = (typeof MembershipScalarFieldEnum)[keyof typeof MembershipScalarFieldEnum]
+
+
+export const ExerciseScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  createdByUserId: 'createdByUserId',
+  name: 'name',
+  description: 'description',
+  instructions: 'instructions',
+  primaryMuscleGroup: 'primaryMuscleGroup',
+  equipment: 'equipment',
+  videoUrl: 'videoUrl',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExerciseScalarFieldEnum = (typeof ExerciseScalarFieldEnum)[keyof typeof ExerciseScalarFieldEnum]
+
+
+export const TrainingProgramScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  createdByUserId: 'createdByUserId',
+  name: 'name',
+  description: 'description',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TrainingProgramScalarFieldEnum = (typeof TrainingProgramScalarFieldEnum)[keyof typeof TrainingProgramScalarFieldEnum]
+
+
+export const ProgramVersionScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  programId: 'programId',
+  version: 'version',
+  status: 'status',
+  changeNotes: 'changeNotes',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ProgramVersionScalarFieldEnum = (typeof ProgramVersionScalarFieldEnum)[keyof typeof ProgramVersionScalarFieldEnum]
+
+
+export const ProgramWorkoutScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  programVersionId: 'programVersionId',
+  name: 'name',
+  description: 'description',
+  dayNumber: 'dayNumber',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type ProgramWorkoutScalarFieldEnum = (typeof ProgramWorkoutScalarFieldEnum)[keyof typeof ProgramWorkoutScalarFieldEnum]
+
+
+export const ProgramExerciseScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  programWorkoutId: 'programWorkoutId',
+  exerciseId: 'exerciseId',
+  sortOrder: 'sortOrder',
+  exerciseName: 'exerciseName',
+  exerciseDescription: 'exerciseDescription',
+  sets: 'sets',
+  repsMin: 'repsMin',
+  repsMax: 'repsMax',
+  targetWeight: 'targetWeight',
+  weightUnit: 'weightUnit',
+  targetDurationSeconds: 'targetDurationSeconds',
+  targetDistanceMeters: 'targetDistanceMeters',
+  restSeconds: 'restSeconds',
+  targetRpe: 'targetRpe',
+  tempo: 'tempo',
+  isOptional: 'isOptional',
+  side: 'side',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type ProgramExerciseScalarFieldEnum = (typeof ProgramExerciseScalarFieldEnum)[keyof typeof ProgramExerciseScalarFieldEnum]
+
+
+export const ProgramAssignmentScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  clientProfileId: 'clientProfileId',
+  programVersionId: 'programVersionId',
+  assignedByUserId: 'assignedByUserId',
+  status: 'status',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProgramAssignmentScalarFieldEnum = (typeof ProgramAssignmentScalarFieldEnum)[keyof typeof ProgramAssignmentScalarFieldEnum]
+
+
+export const WorkoutSessionScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  assignmentId: 'assignmentId',
+  clientProfileId: 'clientProfileId',
+  programWorkoutId: 'programWorkoutId',
+  status: 'status',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkoutSessionScalarFieldEnum = (typeof WorkoutSessionScalarFieldEnum)[keyof typeof WorkoutSessionScalarFieldEnum]
+
+
+export const ExerciseLogScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  workoutSessionId: 'workoutSessionId',
+  programExerciseId: 'programExerciseId',
+  status: 'status',
+  sortOrder: 'sortOrder',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExerciseLogScalarFieldEnum = (typeof ExerciseLogScalarFieldEnum)[keyof typeof ExerciseLogScalarFieldEnum]
+
+
+export const SetLogScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  exerciseLogId: 'exerciseLogId',
+  setNumber: 'setNumber',
+  actualReps: 'actualReps',
+  actualWeight: 'actualWeight',
+  weightUnit: 'weightUnit',
+  actualDurationSeconds: 'actualDurationSeconds',
+  actualDistanceMeters: 'actualDistanceMeters',
+  actualRpe: 'actualRpe',
+  side: 'side',
+  completedAt: 'completedAt',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type SetLogScalarFieldEnum = (typeof SetLogScalarFieldEnum)[keyof typeof SetLogScalarFieldEnum]
+
+
+export const ProgressCheckinScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  clientProfileId: 'clientProfileId',
+  createdByUserId: 'createdByUserId',
+  recordedAt: 'recordedAt',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProgressCheckinScalarFieldEnum = (typeof ProgressCheckinScalarFieldEnum)[keyof typeof ProgressCheckinScalarFieldEnum]
+
+
+export const MeasurementScalarFieldEnum = {
+  id: 'id',
+  checkinId: 'checkinId',
+  type: 'type',
+  value: 'value',
+  unit: 'unit',
+  label: 'label',
+  createdAt: 'createdAt'
+} as const
+
+export type MeasurementScalarFieldEnum = (typeof MeasurementScalarFieldEnum)[keyof typeof MeasurementScalarFieldEnum]
+
+
+export const AvailabilityRuleScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  coachUserId: 'coachUserId',
+  dayOfWeek: 'dayOfWeek',
+  startMinute: 'startMinute',
+  endMinute: 'endMinute',
+  effectiveFrom: 'effectiveFrom',
+  effectiveUntil: 'effectiveUntil',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AvailabilityRuleScalarFieldEnum = (typeof AvailabilityRuleScalarFieldEnum)[keyof typeof AvailabilityRuleScalarFieldEnum]
+
+
+export const AppointmentScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  clientProfileId: 'clientProfileId',
+  coachUserId: 'coachUserId',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  status: 'status',
+  modality: 'modality',
+  meetingUrl: 'meetingUrl',
+  location: 'location',
+  notes: 'notes',
+  cancellationReason: 'cancellationReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
 
 
 export const SortOrder = {

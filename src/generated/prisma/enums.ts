@@ -69,3 +69,154 @@ export const ClientInvitationStatus = {
 } as const
 
 export type ClientInvitationStatus = (typeof ClientInvitationStatus)[keyof typeof ClientInvitationStatus]
+
+
+export const ExerciseStatus = {
+  ACTIVE: 'ACTIVE',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type ExerciseStatus = (typeof ExerciseStatus)[keyof typeof ExerciseStatus]
+
+
+export const TrainingProgramStatus = {
+  DRAFT: 'DRAFT',
+  ACTIVE: 'ACTIVE',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type TrainingProgramStatus = (typeof TrainingProgramStatus)[keyof typeof TrainingProgramStatus]
+
+
+export const ProgramVersionStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  RETIRED: 'RETIRED'
+} as const
+
+export type ProgramVersionStatus = (typeof ProgramVersionStatus)[keyof typeof ProgramVersionStatus]
+
+
+export const ProgramAssignmentStatus = {
+  ACTIVE: 'ACTIVE',
+  PAUSED: 'PAUSED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ProgramAssignmentStatus = (typeof ProgramAssignmentStatus)[keyof typeof ProgramAssignmentStatus]
+
+
+export const WorkoutSessionStatus = {
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  PARTIAL: 'PARTIAL',
+  SKIPPED: 'SKIPPED',
+  ABANDONED: 'ABANDONED'
+} as const
+
+export type WorkoutSessionStatus = (typeof WorkoutSessionStatus)[keyof typeof WorkoutSessionStatus]
+
+
+export const ExerciseLogStatus = {
+  COMPLETED: 'COMPLETED',
+  PARTIAL: 'PARTIAL',
+  SKIPPED: 'SKIPPED'
+} as const
+
+export type ExerciseLogStatus = (typeof ExerciseLogStatus)[keyof typeof ExerciseLogStatus]
+
+
+export const ExerciseSide = {
+  BILATERAL: 'BILATERAL',
+  LEFT: 'LEFT',
+  RIGHT: 'RIGHT',
+  ALTERNATING: 'ALTERNATING'
+} as const
+
+export type ExerciseSide = (typeof ExerciseSide)[keyof typeof ExerciseSide]
+
+
+export const MeasurementType = {
+  WEIGHT: 'WEIGHT',
+  BODY_FAT_PERCENTAGE: 'BODY_FAT_PERCENTAGE',
+  CHEST: 'CHEST',
+  WAIST: 'WAIST',
+  HIPS: 'HIPS',
+  LEFT_ARM: 'LEFT_ARM',
+  RIGHT_ARM: 'RIGHT_ARM',
+  LEFT_THIGH: 'LEFT_THIGH',
+  RIGHT_THIGH: 'RIGHT_THIGH',
+  NECK: 'NECK',
+  OTHER: 'OTHER'
+} as const
+
+export type MeasurementType = (typeof MeasurementType)[keyof typeof MeasurementType]
+
+
+export const AppointmentStatus = {
+  REQUESTED: 'REQUESTED',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  COMPLETED: 'COMPLETED',
+  NO_SHOW: 'NO_SHOW'
+} as const
+
+export type AppointmentStatus = (typeof AppointmentStatus)[keyof typeof AppointmentStatus]
+
+
+export const AppointmentModality = {
+  ONLINE: 'ONLINE',
+  IN_PERSON: 'IN_PERSON'
+} as const
+
+export type AppointmentModality = (typeof AppointmentModality)[keyof typeof AppointmentModality]
+
+
+export const BillingInterval = {
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY'
+} as const
+
+export type BillingInterval = (typeof BillingInterval)[keyof typeof BillingInterval]
+
+
+export const SubscriptionStatus = {
+  TRIALING: 'TRIALING',
+  ACTIVE: 'ACTIVE',
+  PAST_DUE: 'PAST_DUE',
+  CANCELED: 'CANCELED',
+  EXPIRED: 'EXPIRED',
+  SUSPENDED: 'SUSPENDED'
+} as const
+
+export type SubscriptionStatus = (typeof SubscriptionStatus)[keyof typeof SubscriptionStatus]
+
+
+export const PaymentProvider = {
+  MERCADO_PAGO: 'MERCADO_PAGO',
+  MANUAL: 'MANUAL'
+} as const
+
+export type PaymentProvider = (typeof PaymentProvider)[keyof typeof PaymentProvider]
+
+
+export const PaymentStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  FAILED: 'FAILED',
+  REFUNDED: 'REFUNDED',
+  PARTIALLY_REFUNDED: 'PARTIALLY_REFUNDED'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const WebhookStatus = {
+  RECEIVED: 'RECEIVED',
+  PROCESSED: 'PROCESSED',
+  FAILED: 'FAILED',
+  IGNORED: 'IGNORED'
+} as const
+
+export type WebhookStatus = (typeof WebhookStatus)[keyof typeof WebhookStatus]

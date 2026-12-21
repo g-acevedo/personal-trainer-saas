@@ -157,3 +157,47 @@ A record ID alone is never sufficient proof that a user can access that record.
 - An organization must not lose its last active owner through ordinary membership operations.
 - Ownership transfers must be transactional.
 - The database enforces at most one non-LEFT OWNER membership per organization.
+
+
+
+## Client Management Permissions
+
+### OWNER
+
+- Create client profiles.
+- View and update organization clients.
+- Archive and restore clients.
+- Create and revoke client invitations.
+- Review invitation status.
+- Manage client relationships within the organization.
+
+### STAFF
+
+Client-management permissions will be controlled by the future staff permission policy. STAFF must not automatically receive unrestricted OWNER privileges.
+
+### CLIENT
+
+- Access only their own client-facing information.
+- Cannot view another client's profile.
+- Cannot access coach-only notes.
+- Cannot manage organization membership or invitations.
+
+### Tenant isolation
+
+Every client-management operation must be scoped to the authorized organization.
+
+The backend must derive organizationId from verified membership context.
+
+Never trust a submitted organizationId or clientProfileId as proof of authorization.
+
+ClientInvitation must reference a ClientProfile belonging to the same organization through a composite database relationship.
+
+Invitation acceptance must verify the authenticated user, invitation email, token hash, pending status, and expiration.
+
+### Plan enforcement
+
+Starter allows 15 ACTIVE client profiles.
+
+INACTIVE and ARCHIVED profiles do not count.
+
+Client creation and restoration must enforce the plan entitlement server-side, with transaction-level protection against concurrent requests.

@@ -201,6 +201,14 @@ export type OrganizationWhereInput = {
   memberships?: Prisma.MembershipListRelationFilter
   clientProfiles?: Prisma.ClientProfileListRelationFilter
   clientInvitations?: Prisma.ClientInvitationListRelationFilter
+  exercises?: Prisma.ExerciseListRelationFilter
+  trainingPrograms?: Prisma.TrainingProgramListRelationFilter
+  programVersions?: Prisma.ProgramVersionListRelationFilter
+  programAssignments?: Prisma.ProgramAssignmentListRelationFilter
+  workoutSessions?: Prisma.WorkoutSessionListRelationFilter
+  progressCheckins?: Prisma.ProgressCheckinListRelationFilter
+  availabilityRules?: Prisma.AvailabilityRuleListRelationFilter
+  appointments?: Prisma.AppointmentListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -214,6 +222,14 @@ export type OrganizationOrderByWithRelationInput = {
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   clientProfiles?: Prisma.ClientProfileOrderByRelationAggregateInput
   clientInvitations?: Prisma.ClientInvitationOrderByRelationAggregateInput
+  exercises?: Prisma.ExerciseOrderByRelationAggregateInput
+  trainingPrograms?: Prisma.TrainingProgramOrderByRelationAggregateInput
+  programVersions?: Prisma.ProgramVersionOrderByRelationAggregateInput
+  programAssignments?: Prisma.ProgramAssignmentOrderByRelationAggregateInput
+  workoutSessions?: Prisma.WorkoutSessionOrderByRelationAggregateInput
+  progressCheckins?: Prisma.ProgressCheckinOrderByRelationAggregateInput
+  availabilityRules?: Prisma.AvailabilityRuleOrderByRelationAggregateInput
+  appointments?: Prisma.AppointmentOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -230,6 +246,14 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   memberships?: Prisma.MembershipListRelationFilter
   clientProfiles?: Prisma.ClientProfileListRelationFilter
   clientInvitations?: Prisma.ClientInvitationListRelationFilter
+  exercises?: Prisma.ExerciseListRelationFilter
+  trainingPrograms?: Prisma.TrainingProgramListRelationFilter
+  programVersions?: Prisma.ProgramVersionListRelationFilter
+  programAssignments?: Prisma.ProgramAssignmentListRelationFilter
+  workoutSessions?: Prisma.WorkoutSessionListRelationFilter
+  progressCheckins?: Prisma.ProgressCheckinListRelationFilter
+  availabilityRules?: Prisma.AvailabilityRuleListRelationFilter
+  appointments?: Prisma.AppointmentListRelationFilter
 }, "id" | "slug">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -269,6 +293,14 @@ export type OrganizationCreateInput = {
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
   clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -282,6 +314,14 @@ export type OrganizationUncheckedCreateInput = {
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
   clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -295,6 +335,14 @@ export type OrganizationUpdateInput = {
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
   clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -308,6 +356,14 @@ export type OrganizationUncheckedUpdateInput = {
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
   clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -375,6 +431,11 @@ export type OrganizationMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type OrganizationNullableScalarRelationFilter = {
+  is?: Prisma.OrganizationWhereInput | null
+  isNot?: Prisma.OrganizationWhereInput | null
+}
+
 export type OrganizationCreateNestedOneWithoutClientProfilesInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutClientProfilesInput, Prisma.OrganizationUncheckedCreateWithoutClientProfilesInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutClientProfilesInput
@@ -421,6 +482,120 @@ export type OrganizationUpdateOneRequiredWithoutMembershipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutMembershipsInput, Prisma.OrganizationUpdateWithoutMembershipsInput>, Prisma.OrganizationUncheckedUpdateWithoutMembershipsInput>
 }
 
+export type OrganizationCreateNestedOneWithoutExercisesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutExercisesInput, Prisma.OrganizationUncheckedCreateWithoutExercisesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutExercisesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneWithoutExercisesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutExercisesInput, Prisma.OrganizationUncheckedCreateWithoutExercisesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutExercisesInput
+  upsert?: Prisma.OrganizationUpsertWithoutExercisesInput
+  disconnect?: Prisma.OrganizationWhereInput | boolean
+  delete?: Prisma.OrganizationWhereInput | boolean
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutExercisesInput, Prisma.OrganizationUpdateWithoutExercisesInput>, Prisma.OrganizationUncheckedUpdateWithoutExercisesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutTrainingProgramsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutTrainingProgramsInput, Prisma.OrganizationUncheckedCreateWithoutTrainingProgramsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutTrainingProgramsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutTrainingProgramsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutTrainingProgramsInput, Prisma.OrganizationUncheckedCreateWithoutTrainingProgramsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutTrainingProgramsInput
+  upsert?: Prisma.OrganizationUpsertWithoutTrainingProgramsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutTrainingProgramsInput, Prisma.OrganizationUpdateWithoutTrainingProgramsInput>, Prisma.OrganizationUncheckedUpdateWithoutTrainingProgramsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutProgramVersionsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutProgramVersionsInput, Prisma.OrganizationUncheckedCreateWithoutProgramVersionsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutProgramVersionsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutProgramVersionsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutProgramVersionsInput, Prisma.OrganizationUncheckedCreateWithoutProgramVersionsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutProgramVersionsInput
+  upsert?: Prisma.OrganizationUpsertWithoutProgramVersionsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutProgramVersionsInput, Prisma.OrganizationUpdateWithoutProgramVersionsInput>, Prisma.OrganizationUncheckedUpdateWithoutProgramVersionsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutProgramAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutProgramAssignmentsInput, Prisma.OrganizationUncheckedCreateWithoutProgramAssignmentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutProgramAssignmentsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutProgramAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutProgramAssignmentsInput, Prisma.OrganizationUncheckedCreateWithoutProgramAssignmentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutProgramAssignmentsInput
+  upsert?: Prisma.OrganizationUpsertWithoutProgramAssignmentsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutProgramAssignmentsInput, Prisma.OrganizationUpdateWithoutProgramAssignmentsInput>, Prisma.OrganizationUncheckedUpdateWithoutProgramAssignmentsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutWorkoutSessionsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutWorkoutSessionsInput, Prisma.OrganizationUncheckedCreateWithoutWorkoutSessionsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutWorkoutSessionsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutWorkoutSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutWorkoutSessionsInput, Prisma.OrganizationUncheckedCreateWithoutWorkoutSessionsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutWorkoutSessionsInput
+  upsert?: Prisma.OrganizationUpsertWithoutWorkoutSessionsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutWorkoutSessionsInput, Prisma.OrganizationUpdateWithoutWorkoutSessionsInput>, Prisma.OrganizationUncheckedUpdateWithoutWorkoutSessionsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutProgressCheckinsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutProgressCheckinsInput, Prisma.OrganizationUncheckedCreateWithoutProgressCheckinsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutProgressCheckinsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutProgressCheckinsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutProgressCheckinsInput, Prisma.OrganizationUncheckedCreateWithoutProgressCheckinsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutProgressCheckinsInput
+  upsert?: Prisma.OrganizationUpsertWithoutProgressCheckinsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutProgressCheckinsInput, Prisma.OrganizationUpdateWithoutProgressCheckinsInput>, Prisma.OrganizationUncheckedUpdateWithoutProgressCheckinsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutAvailabilityRulesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAvailabilityRulesInput, Prisma.OrganizationUncheckedCreateWithoutAvailabilityRulesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAvailabilityRulesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutAvailabilityRulesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAvailabilityRulesInput, Prisma.OrganizationUncheckedCreateWithoutAvailabilityRulesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAvailabilityRulesInput
+  upsert?: Prisma.OrganizationUpsertWithoutAvailabilityRulesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutAvailabilityRulesInput, Prisma.OrganizationUpdateWithoutAvailabilityRulesInput>, Prisma.OrganizationUncheckedUpdateWithoutAvailabilityRulesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutAppointmentsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAppointmentsInput, Prisma.OrganizationUncheckedCreateWithoutAppointmentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAppointmentsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutAppointmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAppointmentsInput, Prisma.OrganizationUncheckedCreateWithoutAppointmentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAppointmentsInput
+  upsert?: Prisma.OrganizationUpsertWithoutAppointmentsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutAppointmentsInput, Prisma.OrganizationUpdateWithoutAppointmentsInput>, Prisma.OrganizationUncheckedUpdateWithoutAppointmentsInput>
+}
+
 export type OrganizationCreateWithoutClientProfilesInput = {
   id?: string
   name: string
@@ -431,6 +606,14 @@ export type OrganizationCreateWithoutClientProfilesInput = {
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutClientProfilesInput = {
@@ -443,6 +626,14 @@ export type OrganizationUncheckedCreateWithoutClientProfilesInput = {
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutClientProfilesInput = {
@@ -471,6 +662,14 @@ export type OrganizationUpdateWithoutClientProfilesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutClientProfilesInput = {
@@ -483,6 +682,14 @@ export type OrganizationUncheckedUpdateWithoutClientProfilesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutClientInvitationsInput = {
@@ -495,6 +702,14 @@ export type OrganizationCreateWithoutClientInvitationsInput = {
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutClientInvitationsInput = {
@@ -507,6 +722,14 @@ export type OrganizationUncheckedCreateWithoutClientInvitationsInput = {
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutClientInvitationsInput = {
@@ -535,6 +758,14 @@ export type OrganizationUpdateWithoutClientInvitationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutClientInvitationsInput = {
@@ -547,6 +778,14 @@ export type OrganizationUncheckedUpdateWithoutClientInvitationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutMembershipsInput = {
@@ -559,6 +798,14 @@ export type OrganizationCreateWithoutMembershipsInput = {
   updatedAt?: Date | string
   clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
   clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMembershipsInput = {
@@ -571,6 +818,14 @@ export type OrganizationUncheckedCreateWithoutMembershipsInput = {
   updatedAt?: Date | string
   clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
   clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMembershipsInput = {
@@ -599,6 +854,14 @@ export type OrganizationUpdateWithoutMembershipsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
   clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
@@ -611,6 +874,782 @@ export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
   clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutExercisesInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutExercisesInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutExercisesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutExercisesInput, Prisma.OrganizationUncheckedCreateWithoutExercisesInput>
+}
+
+export type OrganizationUpsertWithoutExercisesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutExercisesInput, Prisma.OrganizationUncheckedUpdateWithoutExercisesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutExercisesInput, Prisma.OrganizationUncheckedCreateWithoutExercisesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutExercisesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutExercisesInput, Prisma.OrganizationUncheckedUpdateWithoutExercisesInput>
+}
+
+export type OrganizationUpdateWithoutExercisesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutExercisesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutTrainingProgramsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutTrainingProgramsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutTrainingProgramsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutTrainingProgramsInput, Prisma.OrganizationUncheckedCreateWithoutTrainingProgramsInput>
+}
+
+export type OrganizationUpsertWithoutTrainingProgramsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutTrainingProgramsInput, Prisma.OrganizationUncheckedUpdateWithoutTrainingProgramsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutTrainingProgramsInput, Prisma.OrganizationUncheckedCreateWithoutTrainingProgramsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutTrainingProgramsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutTrainingProgramsInput, Prisma.OrganizationUncheckedUpdateWithoutTrainingProgramsInput>
+}
+
+export type OrganizationUpdateWithoutTrainingProgramsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutTrainingProgramsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutProgramVersionsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutProgramVersionsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutProgramVersionsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutProgramVersionsInput, Prisma.OrganizationUncheckedCreateWithoutProgramVersionsInput>
+}
+
+export type OrganizationUpsertWithoutProgramVersionsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutProgramVersionsInput, Prisma.OrganizationUncheckedUpdateWithoutProgramVersionsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutProgramVersionsInput, Prisma.OrganizationUncheckedCreateWithoutProgramVersionsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutProgramVersionsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutProgramVersionsInput, Prisma.OrganizationUncheckedUpdateWithoutProgramVersionsInput>
+}
+
+export type OrganizationUpdateWithoutProgramVersionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutProgramVersionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutProgramAssignmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutProgramAssignmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutProgramAssignmentsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutProgramAssignmentsInput, Prisma.OrganizationUncheckedCreateWithoutProgramAssignmentsInput>
+}
+
+export type OrganizationUpsertWithoutProgramAssignmentsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutProgramAssignmentsInput, Prisma.OrganizationUncheckedUpdateWithoutProgramAssignmentsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutProgramAssignmentsInput, Prisma.OrganizationUncheckedCreateWithoutProgramAssignmentsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutProgramAssignmentsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutProgramAssignmentsInput, Prisma.OrganizationUncheckedUpdateWithoutProgramAssignmentsInput>
+}
+
+export type OrganizationUpdateWithoutProgramAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutProgramAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutWorkoutSessionsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutWorkoutSessionsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutWorkoutSessionsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutWorkoutSessionsInput, Prisma.OrganizationUncheckedCreateWithoutWorkoutSessionsInput>
+}
+
+export type OrganizationUpsertWithoutWorkoutSessionsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutWorkoutSessionsInput, Prisma.OrganizationUncheckedUpdateWithoutWorkoutSessionsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutWorkoutSessionsInput, Prisma.OrganizationUncheckedCreateWithoutWorkoutSessionsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutWorkoutSessionsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutWorkoutSessionsInput, Prisma.OrganizationUncheckedUpdateWithoutWorkoutSessionsInput>
+}
+
+export type OrganizationUpdateWithoutWorkoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutWorkoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutProgressCheckinsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutProgressCheckinsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutProgressCheckinsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutProgressCheckinsInput, Prisma.OrganizationUncheckedCreateWithoutProgressCheckinsInput>
+}
+
+export type OrganizationUpsertWithoutProgressCheckinsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutProgressCheckinsInput, Prisma.OrganizationUncheckedUpdateWithoutProgressCheckinsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutProgressCheckinsInput, Prisma.OrganizationUncheckedCreateWithoutProgressCheckinsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutProgressCheckinsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutProgressCheckinsInput, Prisma.OrganizationUncheckedUpdateWithoutProgressCheckinsInput>
+}
+
+export type OrganizationUpdateWithoutProgressCheckinsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutProgressCheckinsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutAvailabilityRulesInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutAvailabilityRulesInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
+  appointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutAvailabilityRulesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAvailabilityRulesInput, Prisma.OrganizationUncheckedCreateWithoutAvailabilityRulesInput>
+}
+
+export type OrganizationUpsertWithoutAvailabilityRulesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutAvailabilityRulesInput, Prisma.OrganizationUncheckedUpdateWithoutAvailabilityRulesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAvailabilityRulesInput, Prisma.OrganizationUncheckedCreateWithoutAvailabilityRulesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutAvailabilityRulesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutAvailabilityRulesInput, Prisma.OrganizationUncheckedUpdateWithoutAvailabilityRulesInput>
+}
+
+export type OrganizationUpdateWithoutAvailabilityRulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutAvailabilityRulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
+  appointments?: Prisma.AppointmentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutAppointmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutAppointmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutOrganizationInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedCreateNestedManyWithoutOrganizationInput
+  programVersions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutOrganizationInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedCreateNestedManyWithoutOrganizationInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutAppointmentsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAppointmentsInput, Prisma.OrganizationUncheckedCreateWithoutAppointmentsInput>
+}
+
+export type OrganizationUpsertWithoutAppointmentsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutAppointmentsInput, Prisma.OrganizationUncheckedUpdateWithoutAppointmentsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAppointmentsInput, Prisma.OrganizationUncheckedCreateWithoutAppointmentsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutAppointmentsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutAppointmentsInput, Prisma.OrganizationUncheckedUpdateWithoutAppointmentsInput>
+}
+
+export type OrganizationUpdateWithoutAppointmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutAppointmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutOrganizationNestedInput
+  trainingPrograms?: Prisma.TrainingProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+  programVersions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutOrganizationNestedInput
+  programAssignments?: Prisma.ProgramAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  progressCheckins?: Prisma.ProgressCheckinUncheckedUpdateManyWithoutOrganizationNestedInput
+  availabilityRules?: Prisma.AvailabilityRuleUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -622,12 +1661,28 @@ export type OrganizationCountOutputType = {
   memberships: number
   clientProfiles: number
   clientInvitations: number
+  exercises: number
+  trainingPrograms: number
+  programVersions: number
+  programAssignments: number
+  workoutSessions: number
+  progressCheckins: number
+  availabilityRules: number
+  appointments: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | OrganizationCountOutputTypeCountMembershipsArgs
   clientProfiles?: boolean | OrganizationCountOutputTypeCountClientProfilesArgs
   clientInvitations?: boolean | OrganizationCountOutputTypeCountClientInvitationsArgs
+  exercises?: boolean | OrganizationCountOutputTypeCountExercisesArgs
+  trainingPrograms?: boolean | OrganizationCountOutputTypeCountTrainingProgramsArgs
+  programVersions?: boolean | OrganizationCountOutputTypeCountProgramVersionsArgs
+  programAssignments?: boolean | OrganizationCountOutputTypeCountProgramAssignmentsArgs
+  workoutSessions?: boolean | OrganizationCountOutputTypeCountWorkoutSessionsArgs
+  progressCheckins?: boolean | OrganizationCountOutputTypeCountProgressCheckinsArgs
+  availabilityRules?: boolean | OrganizationCountOutputTypeCountAvailabilityRulesArgs
+  appointments?: boolean | OrganizationCountOutputTypeCountAppointmentsArgs
 }
 
 /**
@@ -661,6 +1716,62 @@ export type OrganizationCountOutputTypeCountClientInvitationsArgs<ExtArgs extend
   where?: Prisma.ClientInvitationWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountExercisesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExerciseWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountTrainingProgramsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TrainingProgramWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountProgramVersionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProgramVersionWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountProgramAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProgramAssignmentWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountWorkoutSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkoutSessionWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountProgressCheckinsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProgressCheckinWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountAvailabilityRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AvailabilityRuleWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountAppointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AppointmentWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -673,6 +1784,14 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   memberships?: boolean | Prisma.Organization$membershipsArgs<ExtArgs>
   clientProfiles?: boolean | Prisma.Organization$clientProfilesArgs<ExtArgs>
   clientInvitations?: boolean | Prisma.Organization$clientInvitationsArgs<ExtArgs>
+  exercises?: boolean | Prisma.Organization$exercisesArgs<ExtArgs>
+  trainingPrograms?: boolean | Prisma.Organization$trainingProgramsArgs<ExtArgs>
+  programVersions?: boolean | Prisma.Organization$programVersionsArgs<ExtArgs>
+  programAssignments?: boolean | Prisma.Organization$programAssignmentsArgs<ExtArgs>
+  workoutSessions?: boolean | Prisma.Organization$workoutSessionsArgs<ExtArgs>
+  progressCheckins?: boolean | Prisma.Organization$progressCheckinsArgs<ExtArgs>
+  availabilityRules?: boolean | Prisma.Organization$availabilityRulesArgs<ExtArgs>
+  appointments?: boolean | Prisma.Organization$appointmentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -711,6 +1830,14 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   memberships?: boolean | Prisma.Organization$membershipsArgs<ExtArgs>
   clientProfiles?: boolean | Prisma.Organization$clientProfilesArgs<ExtArgs>
   clientInvitations?: boolean | Prisma.Organization$clientInvitationsArgs<ExtArgs>
+  exercises?: boolean | Prisma.Organization$exercisesArgs<ExtArgs>
+  trainingPrograms?: boolean | Prisma.Organization$trainingProgramsArgs<ExtArgs>
+  programVersions?: boolean | Prisma.Organization$programVersionsArgs<ExtArgs>
+  programAssignments?: boolean | Prisma.Organization$programAssignmentsArgs<ExtArgs>
+  workoutSessions?: boolean | Prisma.Organization$workoutSessionsArgs<ExtArgs>
+  progressCheckins?: boolean | Prisma.Organization$progressCheckinsArgs<ExtArgs>
+  availabilityRules?: boolean | Prisma.Organization$availabilityRulesArgs<ExtArgs>
+  appointments?: boolean | Prisma.Organization$appointmentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -722,6 +1849,14 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
     clientProfiles: Prisma.$ClientProfilePayload<ExtArgs>[]
     clientInvitations: Prisma.$ClientInvitationPayload<ExtArgs>[]
+    exercises: Prisma.$ExercisePayload<ExtArgs>[]
+    trainingPrograms: Prisma.$TrainingProgramPayload<ExtArgs>[]
+    programVersions: Prisma.$ProgramVersionPayload<ExtArgs>[]
+    programAssignments: Prisma.$ProgramAssignmentPayload<ExtArgs>[]
+    workoutSessions: Prisma.$WorkoutSessionPayload<ExtArgs>[]
+    progressCheckins: Prisma.$ProgressCheckinPayload<ExtArgs>[]
+    availabilityRules: Prisma.$AvailabilityRulePayload<ExtArgs>[]
+    appointments: Prisma.$AppointmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1128,6 +2263,14 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   memberships<T extends Prisma.Organization$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clientProfiles<T extends Prisma.Organization$clientProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$clientProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clientInvitations<T extends Prisma.Organization$clientInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$clientInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  exercises<T extends Prisma.Organization$exercisesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$exercisesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  trainingPrograms<T extends Prisma.Organization$trainingProgramsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$trainingProgramsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrainingProgramPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  programVersions<T extends Prisma.Organization$programVersionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$programVersionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgramVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  programAssignments<T extends Prisma.Organization$programAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$programAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgramAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workoutSessions<T extends Prisma.Organization$workoutSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$workoutSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkoutSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  progressCheckins<T extends Prisma.Organization$progressCheckinsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$progressCheckinsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgressCheckinPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  availabilityRules<T extends Prisma.Organization$availabilityRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$availabilityRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AvailabilityRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  appointments<T extends Prisma.Organization$appointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$appointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1626,6 +2769,198 @@ export type Organization$clientInvitationsArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.ClientInvitationScalarFieldEnum | Prisma.ClientInvitationScalarFieldEnum[]
+}
+
+/**
+ * Organization.exercises
+ */
+export type Organization$exercisesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Exercise
+   */
+  select?: Prisma.ExerciseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Exercise
+   */
+  omit?: Prisma.ExerciseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExerciseInclude<ExtArgs> | null
+  where?: Prisma.ExerciseWhereInput
+  orderBy?: Prisma.ExerciseOrderByWithRelationInput | Prisma.ExerciseOrderByWithRelationInput[]
+  cursor?: Prisma.ExerciseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExerciseScalarFieldEnum | Prisma.ExerciseScalarFieldEnum[]
+}
+
+/**
+ * Organization.trainingPrograms
+ */
+export type Organization$trainingProgramsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TrainingProgram
+   */
+  select?: Prisma.TrainingProgramSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TrainingProgram
+   */
+  omit?: Prisma.TrainingProgramOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TrainingProgramInclude<ExtArgs> | null
+  where?: Prisma.TrainingProgramWhereInput
+  orderBy?: Prisma.TrainingProgramOrderByWithRelationInput | Prisma.TrainingProgramOrderByWithRelationInput[]
+  cursor?: Prisma.TrainingProgramWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TrainingProgramScalarFieldEnum | Prisma.TrainingProgramScalarFieldEnum[]
+}
+
+/**
+ * Organization.programVersions
+ */
+export type Organization$programVersionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProgramVersion
+   */
+  select?: Prisma.ProgramVersionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProgramVersion
+   */
+  omit?: Prisma.ProgramVersionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProgramVersionInclude<ExtArgs> | null
+  where?: Prisma.ProgramVersionWhereInput
+  orderBy?: Prisma.ProgramVersionOrderByWithRelationInput | Prisma.ProgramVersionOrderByWithRelationInput[]
+  cursor?: Prisma.ProgramVersionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProgramVersionScalarFieldEnum | Prisma.ProgramVersionScalarFieldEnum[]
+}
+
+/**
+ * Organization.programAssignments
+ */
+export type Organization$programAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProgramAssignment
+   */
+  select?: Prisma.ProgramAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProgramAssignment
+   */
+  omit?: Prisma.ProgramAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProgramAssignmentInclude<ExtArgs> | null
+  where?: Prisma.ProgramAssignmentWhereInput
+  orderBy?: Prisma.ProgramAssignmentOrderByWithRelationInput | Prisma.ProgramAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.ProgramAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProgramAssignmentScalarFieldEnum | Prisma.ProgramAssignmentScalarFieldEnum[]
+}
+
+/**
+ * Organization.workoutSessions
+ */
+export type Organization$workoutSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkoutSession
+   */
+  select?: Prisma.WorkoutSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkoutSession
+   */
+  omit?: Prisma.WorkoutSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkoutSessionInclude<ExtArgs> | null
+  where?: Prisma.WorkoutSessionWhereInput
+  orderBy?: Prisma.WorkoutSessionOrderByWithRelationInput | Prisma.WorkoutSessionOrderByWithRelationInput[]
+  cursor?: Prisma.WorkoutSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkoutSessionScalarFieldEnum | Prisma.WorkoutSessionScalarFieldEnum[]
+}
+
+/**
+ * Organization.progressCheckins
+ */
+export type Organization$progressCheckinsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProgressCheckin
+   */
+  select?: Prisma.ProgressCheckinSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProgressCheckin
+   */
+  omit?: Prisma.ProgressCheckinOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProgressCheckinInclude<ExtArgs> | null
+  where?: Prisma.ProgressCheckinWhereInput
+  orderBy?: Prisma.ProgressCheckinOrderByWithRelationInput | Prisma.ProgressCheckinOrderByWithRelationInput[]
+  cursor?: Prisma.ProgressCheckinWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProgressCheckinScalarFieldEnum | Prisma.ProgressCheckinScalarFieldEnum[]
+}
+
+/**
+ * Organization.availabilityRules
+ */
+export type Organization$availabilityRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AvailabilityRule
+   */
+  select?: Prisma.AvailabilityRuleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AvailabilityRule
+   */
+  omit?: Prisma.AvailabilityRuleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AvailabilityRuleInclude<ExtArgs> | null
+  where?: Prisma.AvailabilityRuleWhereInput
+  orderBy?: Prisma.AvailabilityRuleOrderByWithRelationInput | Prisma.AvailabilityRuleOrderByWithRelationInput[]
+  cursor?: Prisma.AvailabilityRuleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AvailabilityRuleScalarFieldEnum | Prisma.AvailabilityRuleScalarFieldEnum[]
+}
+
+/**
+ * Organization.appointments
+ */
+export type Organization$appointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Appointment
+   */
+  select?: Prisma.AppointmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Appointment
+   */
+  omit?: Prisma.AppointmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AppointmentInclude<ExtArgs> | null
+  where?: Prisma.AppointmentWhereInput
+  orderBy?: Prisma.AppointmentOrderByWithRelationInput | Prisma.AppointmentOrderByWithRelationInput[]
+  cursor?: Prisma.AppointmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AppointmentScalarFieldEnum | Prisma.AppointmentScalarFieldEnum[]
 }
 
 /**

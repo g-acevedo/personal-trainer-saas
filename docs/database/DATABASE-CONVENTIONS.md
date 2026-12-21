@@ -265,3 +265,19 @@ Rules:
 - Normalize email addresses to lowercase before persistence.
 - Invitations are separate records and must not be represented as active memberships.
 - Organization creation and owner assignment must be transactional.
+
+
+## Client and invitation conventions
+
+- ClientProfile is organization-specific and separate from global User identity.
+- ClientProfile.userId is nullable.
+- A user may have one client profile per organization.
+- Client email is not globally unique.
+- Invitation tokens must never be stored in plaintext.
+- Store a SHA-256 hash of a cryptographically random invitation token.
+- Invitation acceptance must be transactional and single-use.
+- Invitation expiration is checked server-side.
+- Invitations retain historical state and are not deleted after acceptance.
+- ACTIVE client profiles count toward plan limits.
+- INACTIVE and ARCHIVED profiles do not count.
+- Tenant-owned invitation-to-client relationships must use composite foreign keys.

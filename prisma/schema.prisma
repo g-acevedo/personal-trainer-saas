@@ -66,6 +66,142 @@ enum ClientInvitationStatus {
   @@map("client_invitation_status")
 }
 
+enum ExerciseStatus {
+  ACTIVE
+  ARCHIVED
+
+  @@map("exercise_status")
+}
+
+enum TrainingProgramStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+
+  @@map("training_program_status")
+}
+
+enum ProgramVersionStatus {
+  DRAFT
+  PUBLISHED
+  RETIRED
+
+  @@map("program_version_status")
+}
+
+enum ProgramAssignmentStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+
+  @@map("program_assignment_status")
+}
+
+enum WorkoutSessionStatus {
+  IN_PROGRESS
+  COMPLETED
+  PARTIAL
+  SKIPPED
+  ABANDONED
+
+  @@map("workout_session_status")
+}
+
+enum ExerciseLogStatus {
+  COMPLETED
+  PARTIAL
+  SKIPPED
+
+  @@map("exercise_log_status")
+}
+
+enum ExerciseSide {
+  BILATERAL
+  LEFT
+  RIGHT
+  ALTERNATING
+
+  @@map("exercise_side")
+}
+
+enum MeasurementType {
+  WEIGHT
+  BODY_FAT_PERCENTAGE
+  CHEST
+  WAIST
+  HIPS
+  LEFT_ARM
+  RIGHT_ARM
+  LEFT_THIGH
+  RIGHT_THIGH
+  NECK
+  OTHER
+
+  @@map("measurement_type")
+}
+
+enum AppointmentStatus {
+  REQUESTED
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+
+  @@map("appointment_status")
+}
+
+enum AppointmentModality {
+  ONLINE
+  IN_PERSON
+
+  @@map("appointment_modality")
+}
+
+enum BillingInterval {
+  MONTHLY
+  YEARLY
+
+  @@map("billing_interval")
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  EXPIRED
+  SUSPENDED
+
+  @@map("subscription_status")
+}
+
+enum PaymentProvider {
+  MERCADO_PAGO
+  MANUAL
+
+  @@map("payment_provider")
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+
+  @@map("payment_status")
+}
+
+enum WebhookStatus {
+  RECEIVED
+  PROCESSED
+  FAILED
+  IGNORED
+
+  @@map("webhook_status")
+}
+
 model ClientProfile {
   id             String  @id @default(uuid()) @db.Uuid
   organizationId String  @map("organization_id") @db.Uuid
@@ -83,7 +219,12 @@ model ClientProfile {
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   user         User?        @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
-  invitations ClientInvitation[]
+  invitations        ClientInvitation[]
+  programAssignments ProgramAssignment[]
+  workoutSessions    WorkoutSession[]
+  progressCheckins   ProgressCheckin[]
+
+  appointments Appointment[]
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
@@ -144,8 +285,16 @@ model User {
 
   clientProfiles ClientProfile[]
 
-  createdInvitations  ClientInvitation[] @relation("InvitationCreatedBy")
-  acceptedInvitations ClientInvitation[] @relation("InvitationAcceptedBy")
+  createdInvitations      ClientInvitation[] @relation("InvitationCreatedBy")
+  acceptedInvitations     ClientInvitation[] @relation("InvitationAcceptedBy")
+  createdExercises        Exercise[]         @relation("ExerciseCreatedBy")
+  createdProgressCheckins ProgressCheckin[]  @relation("ProgressCheckinCreatedBy")
+
+  createdTrainingPrograms TrainingProgram[] @relation("ProgramCreatedBy")
+
+  assignedProgramAssignments ProgramAssignment[] @relation("ProgramAssignedBy")
+  availabilityRules          AvailabilityRule[]  @relation("AvailabilityRuleCoach")
+  coachedAppointments        Appointment[]       @relation("AppointmentCoach")
 
   @@index([status, createdAt])
   @@map("users")
@@ -169,6 +318,16 @@ model Organization {
 
   clientProfiles    ClientProfile[]
   clientInvitations ClientInvitation[]
+  exercises         Exercise[]
+
+  trainingPrograms TrainingProgram[]
+  programVersions  ProgramVersion[]
+
+  programAssignments ProgramAssignment[]
+  workoutSessions    WorkoutSession[]
+  progressCheckins   ProgressCheckin[]
+  availabilityRules  AvailabilityRule[]
+  appointments       Appointment[]
 
   @@index([status, createdAt])
   @@map("organizations")
@@ -200,4 +359,377 @@ model Membership {
   // Find a user's active memberships.
   @@index([userId, status])
   @@map("memberships")
+}
+
+model Exercise {
+  id              String  @id @default(uuid()) @db.Uuid
+  organizationId  String? @map("organization_id") @db.Uuid
+  createdByUserId String? @map("created_by_user_id") @db.Uuid
+
+  name               String  @db.VarChar(120)
+  description        String? @db.Text
+  instructions       String? @db.Text
+  primaryMuscleGroup String? @map("primary_muscle_group") @db.VarChar(80)
+  equipment          String? @db.VarChar(80)
+  videoUrl           String? @map("video_url") @db.VarChar(2048)
+
+  status ExerciseStatus @default(ACTIVE)
+
+  organization  Organization? @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  createdByUser User?         @relation("ExerciseCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  programExercises ProgramExercise[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([organizationId, status, name])
+  @@index([status, name])
+  @@map("exercises")
+}
+
+model TrainingProgram {
+  id              String @id @default(uuid()) @db.Uuid
+  organizationId  String @map("organization_id") @db.Uuid
+  createdByUserId String @map("created_by_user_id") @db.Uuid
+
+  name        String  @db.VarChar(120)
+  description String? @db.Text
+
+  status TrainingProgramStatus @default(DRAFT)
+
+  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  createdByUser User         @relation("ProgramCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  versions ProgramVersion[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, status, createdAt])
+  @@map("training_programs")
+}
+
+model ProgramVersion {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @map("organization_id") @db.Uuid
+  programId      String @map("program_id") @db.Uuid
+
+  version     Int
+  status      ProgramVersionStatus @default(DRAFT)
+  changeNotes String?              @map("change_notes") @db.Text
+
+  publishedAt DateTime? @map("published_at") @db.Timestamptz(3)
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  program      TrainingProgram @relation(fields: [organizationId, programId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  workouts    ProgramWorkout[]
+  assignments ProgramAssignment[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([organizationId, id])
+  @@unique([programId, version])
+  @@index([organizationId, programId, status])
+  @@map("program_versions")
+}
+
+model ProgramWorkout {
+  id               String @id @default(uuid()) @db.Uuid
+  organizationId   String @map("organization_id") @db.Uuid
+  programVersionId String @map("program_version_id") @db.Uuid
+
+  name        String  @db.VarChar(120)
+  description String? @db.Text
+
+  dayNumber Int
+  sortOrder Int @map("sort_order")
+
+  exercises ProgramExercise[]
+
+  programVersion ProgramVersion @relation(fields: [organizationId, programVersionId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  sessions WorkoutSession[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([organizationId, id])
+  @@unique([programVersionId, sortOrder])
+  @@index([organizationId, programVersionId, dayNumber])
+  @@map("program_workouts")
+}
+
+model ProgramExercise {
+  id               String @id @default(uuid()) @db.Uuid
+  organizationId   String @map("organization_id") @db.Uuid
+  programWorkoutId String @map("program_workout_id") @db.Uuid
+  exerciseId       String @map("exercise_id") @db.Uuid
+
+  sortOrder Int @map("sort_order")
+
+  // Snapshot of exercise information at version creation.
+  exerciseName        String  @map("exercise_name") @db.VarChar(120)
+  exerciseDescription String? @map("exercise_description") @db.Text
+
+  // Planned prescription.
+  sets    Int
+  repsMin Int? @map("reps_min")
+  repsMax Int? @map("reps_max")
+
+  targetWeight Decimal? @map("target_weight") @db.Decimal(10, 3)
+  weightUnit   String?  @map("weight_unit") @db.VarChar(8)
+
+  targetDurationSeconds Int?     @map("target_duration_seconds")
+  targetDistanceMeters  Decimal? @map("target_distance_meters") @db.Decimal(10, 3)
+
+  restSeconds Int?     @map("rest_seconds")
+  targetRpe   Decimal? @map("target_rpe") @db.Decimal(3, 1)
+
+  tempo      String?      @db.VarChar(20)
+  isOptional Boolean      @default(false) @map("is_optional")
+  side       ExerciseSide @default(BILATERAL)
+
+  notes String? @db.Text
+
+  programWorkout ProgramWorkout @relation(fields: [organizationId, programWorkoutId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+  exercise       Exercise       @relation(fields: [exerciseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  exerciseLogs ExerciseLog[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([organizationId, id])
+  @@unique([programWorkoutId, sortOrder])
+  @@index([exerciseId])
+  @@map("program_exercises")
+}
+
+model ProgramAssignment {
+  id               String @id @default(uuid()) @db.Uuid
+  organizationId   String @map("organization_id") @db.Uuid
+  clientProfileId  String @map("client_profile_id") @db.Uuid
+  programVersionId String @map("program_version_id") @db.Uuid
+  assignedByUserId String @map("assigned_by_user_id") @db.Uuid
+
+  status ProgramAssignmentStatus @default(ACTIVE)
+
+  startsAt DateTime  @map("starts_at") @db.Timestamptz(3)
+  endsAt   DateTime? @map("ends_at") @db.Timestamptz(3)
+
+  notes String? @db.Text
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  clientProfile ClientProfile @relation(fields: [organizationId, clientProfileId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  programVersion ProgramVersion @relation(fields: [organizationId, programVersionId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  assignedByUser User @relation("ProgramAssignedBy", fields: [assignedByUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  workoutSessions WorkoutSession[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, clientProfileId, status])
+  @@index([organizationId, programVersionId])
+  @@index([assignedByUserId])
+  @@map("program_assignments")
+}
+
+model WorkoutSession {
+  id               String @id @default(uuid()) @db.Uuid
+  organizationId   String @map("organization_id") @db.Uuid
+  assignmentId     String @map("assignment_id") @db.Uuid
+  clientProfileId  String @map("client_profile_id") @db.Uuid
+  programWorkoutId String @map("program_workout_id") @db.Uuid
+
+  status WorkoutSessionStatus @default(IN_PROGRESS)
+
+  startedAt   DateTime? @map("started_at") @db.Timestamptz(3)
+  completedAt DateTime? @map("completed_at") @db.Timestamptz(3)
+
+  notes String? @db.Text
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  assignment ProgramAssignment @relation(fields: [organizationId, assignmentId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  clientProfile ClientProfile @relation(fields: [organizationId, clientProfileId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  programWorkout ProgramWorkout @relation(fields: [organizationId, programWorkoutId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  exerciseLogs ExerciseLog[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, clientProfileId, startedAt])
+  @@index([organizationId, assignmentId, status])
+  @@index([organizationId, programWorkoutId])
+  @@map("workout_sessions")
+}
+
+model ExerciseLog {
+  id                String @id @default(uuid()) @db.Uuid
+  organizationId    String @map("organization_id") @db.Uuid
+  workoutSessionId  String @map("workout_session_id") @db.Uuid
+  programExerciseId String @map("program_exercise_id") @db.Uuid
+
+  status ExerciseLogStatus @default(COMPLETED)
+
+  sortOrder Int     @map("sort_order")
+  notes     String? @db.Text
+
+  workoutSession WorkoutSession @relation(fields: [organizationId, workoutSessionId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  programExercise ProgramExercise @relation(fields: [organizationId, programExerciseId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  sets SetLog[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([organizationId, id])
+  @@unique([workoutSessionId, programExerciseId])
+  @@index([organizationId, workoutSessionId])
+  @@map("exercise_logs")
+}
+
+model SetLog {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @map("organization_id") @db.Uuid
+  exerciseLogId  String @map("exercise_log_id") @db.Uuid
+
+  setNumber Int @map("set_number")
+
+  actualReps   Int?     @map("actual_reps")
+  actualWeight Decimal? @map("actual_weight") @db.Decimal(10, 3)
+  weightUnit   String?  @map("weight_unit") @db.VarChar(8)
+
+  actualDurationSeconds Int?     @map("actual_duration_seconds")
+  actualDistanceMeters  Decimal? @map("actual_distance_meters") @db.Decimal(10, 3)
+
+  actualRpe Decimal? @map("actual_rpe") @db.Decimal(3, 1)
+
+  side ExerciseSide @default(BILATERAL)
+
+  completedAt DateTime? @map("completed_at") @db.Timestamptz(3)
+
+  notes String? @db.Text
+
+  exerciseLog ExerciseLog @relation(fields: [organizationId, exerciseLogId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([exerciseLogId, setNumber])
+  @@index([organizationId, exerciseLogId])
+  @@map("set_logs")
+}
+
+model ProgressCheckin {
+  id              String  @id @default(uuid()) @db.Uuid
+  organizationId  String  @map("organization_id") @db.Uuid
+  clientProfileId String  @map("client_profile_id") @db.Uuid
+  createdByUserId String? @map("created_by_user_id") @db.Uuid
+
+  recordedAt DateTime @map("recorded_at") @db.Timestamptz(3)
+  notes      String?  @db.Text
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  clientProfile ClientProfile @relation(fields: [organizationId, clientProfileId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+  createdByUser User?         @relation("ProgressCheckinCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  measurements Measurement[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, clientProfileId, recordedAt])
+  @@index([organizationId, recordedAt])
+  @@index([createdByUserId])
+  @@map("progress_checkins")
+}
+
+model Measurement {
+  id        String @id @default(uuid()) @db.Uuid
+  checkinId String @map("checkin_id") @db.Uuid
+
+  type  MeasurementType
+  value Decimal         @db.Decimal(10, 3)
+  unit  String          @db.VarChar(16)
+  label String?         @db.VarChar(80)
+
+  checkin ProgressCheckin @relation(fields: [checkinId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([checkinId, type])
+  @@index([checkinId])
+  @@map("measurements")
+}
+
+model AvailabilityRule {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @map("organization_id") @db.Uuid
+  coachUserId    String @map("coach_user_id") @db.Uuid
+
+  // 0 = Sunday, 1 = Monday, ..., 6 = Saturday.
+  dayOfWeek Int @map("day_of_week")
+
+  // Minutes after midnight in the organization's local timezone.
+  // Example: 09:30 = 570, 18:00 = 1080.
+  startMinute Int @map("start_minute")
+  endMinute   Int @map("end_minute")
+
+  effectiveFrom  DateTime? @map("effective_from") @db.Date
+  effectiveUntil DateTime? @map("effective_until") @db.Date
+
+  isActive Boolean @default(true) @map("is_active")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  coachUser    User         @relation("AvailabilityRuleCoach", fields: [coachUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([organizationId, coachUserId, dayOfWeek, isActive])
+  @@map("availability_rules")
+}
+
+model Appointment {
+  id              String @id @default(uuid()) @db.Uuid
+  organizationId  String @map("organization_id") @db.Uuid
+  clientProfileId String @map("client_profile_id") @db.Uuid
+  coachUserId     String @map("coach_user_id") @db.Uuid
+
+  startsAt DateTime @map("starts_at") @db.Timestamptz(3)
+  endsAt   DateTime @map("ends_at") @db.Timestamptz(3)
+
+  status   AppointmentStatus   @default(REQUESTED)
+  modality AppointmentModality
+
+  meetingUrl String? @map("meeting_url") @db.VarChar(2048)
+  location   String? @db.VarChar(255)
+
+  notes              String? @db.Text
+  cancellationReason String? @map("cancellation_reason") @db.Text
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  clientProfile ClientProfile @relation(fields: [organizationId, clientProfileId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+  coachUser     User          @relation("AppointmentCoach", fields: [coachUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([organizationId, startsAt])
+  @@index([organizationId, coachUserId, startsAt])
+  @@index([organizationId, clientProfileId, startsAt])
+  @@index([organizationId, status, startsAt])
+  @@map("appointments")
 }
