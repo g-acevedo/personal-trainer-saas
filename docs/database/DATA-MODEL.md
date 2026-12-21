@@ -228,3 +228,64 @@ The data model will be implemented progressively.
 The first implementation milestone will cover identity, organizations, memberships, invitations, and coach/client management.
 
 Training, workouts, progress, scheduling, billing, and administration will follow in their respective milestones.
+
+
+## Client Management
+
+### ClientProfile
+
+Represents an organization-specific coaching relationship.
+
+- Every profile belongs to exactly one organization.
+- A profile may exist without a registered User.
+- userId is nullable and links the profile to a global User after invitation acceptance.
+- The same User may have separate client profiles in different organizations.
+- A User may have only one client profile per organization.
+- Client profiles are retained historically rather than deleted when coaching ends.
+- Tenant ownership is enforced through organizationId.
+
+### Client lifecycle
+
+- ACTIVE: currently coached and counted toward plan limits.
+- INACTIVE: not currently coached and not counted toward active-client limits.
+- ARCHIVED: historical record and not counted toward active-client limits.
+
+Restoring an archived profile requires checking available plan capacity.
+
+### Starter client limit
+
+Starter allows up to 15 ACTIVE client profiles per organization.
+
+Only ACTIVE profiles count.
+
+The limit must be enforced server-side within a transaction to prevent concurrent requests from exceeding the entitlement.
+
+Plan limits must eventually be resolved through centralized billing entitlements.
+
+## Client Invitations
+
+### ClientInvitation
+
+Represents a secure invitation associated with one organization and one client profile.
+
+- Invitations retain the destination email as a historical snapshot.
+- Invitation tokens are cryptographically random.
+- Only a SHA-256 hash of the token is stored.
+- Tokens are single-use and expire after a defined period.
+- Invitations are revocable.
+- Multiple historical invitations may exist for one client.
+- Only one pending invitation per client and normalized email is allowed.
+
+### Invitation lifecycle
+
+- PENDING
+- ACCEPTED
+- EXPIRED
+- REVOKED
+
+Acceptance must verify token validity, expiration, authenticated identity, and invitation status.
+
+Acceptance and profile association must occur transactionally.
+
+Repeated acceptance by the same authenticated user should return the existing successful result without repeating state changes.
+

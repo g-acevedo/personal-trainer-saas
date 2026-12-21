@@ -51,6 +51,8 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  ClientProfile: 'ClientProfile',
+  ClientInvitation: 'ClientInvitation',
   User: 'User',
   Organization: 'Organization',
   Membership: 'Membership'
@@ -70,6 +72,42 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const ClientProfileScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  userId: 'userId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  email: 'email',
+  phone: 'phone',
+  notes: 'notes',
+  status: 'status',
+  archivedAt: 'archivedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClientProfileScalarFieldEnum = (typeof ClientProfileScalarFieldEnum)[keyof typeof ClientProfileScalarFieldEnum]
+
+
+export const ClientInvitationScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  clientProfileId: 'clientProfileId',
+  email: 'email',
+  tokenHash: 'tokenHash',
+  status: 'status',
+  expiresAt: 'expiresAt',
+  acceptedAt: 'acceptedAt',
+  revokedAt: 'revokedAt',
+  createdByUserId: 'createdByUserId',
+  acceptedByUserId: 'acceptedByUserId',
+  createdAt: 'createdAt'
+} as const
+
+export type ClientInvitationScalarFieldEnum = (typeof ClientInvitationScalarFieldEnum)[keyof typeof ClientInvitationScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {

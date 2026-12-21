@@ -49,6 +49,83 @@ enum MembershipStatus {
   @@map("membership_status")
 }
 
+enum ClientStatus {
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+
+  @@map("client_status")
+}
+
+enum ClientInvitationStatus {
+  PENDING
+  ACCEPTED
+  EXPIRED
+  REVOKED
+
+  @@map("client_invitation_status")
+}
+
+model ClientProfile {
+  id             String  @id @default(uuid()) @db.Uuid
+  organizationId String  @map("organization_id") @db.Uuid
+  userId         String? @map("user_id") @db.Uuid
+
+  firstName String  @map("first_name") @db.VarChar(80)
+  lastName  String  @map("last_name") @db.VarChar(80)
+  email     String? @db.VarChar(320)
+  phone     String? @db.VarChar(32)
+  notes     String? @db.Text
+
+  status     ClientStatus @default(ACTIVE)
+  archivedAt DateTime?    @map("archived_at") @db.Timestamptz(3)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  user         User?        @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  invitations ClientInvitation[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, userId])
+  @@index([organizationId, status, createdAt])
+  @@index([organizationId, email])
+  @@map("client_profiles")
+}
+
+model ClientInvitation {
+  id              String @id @default(uuid()) @db.Uuid
+  organizationId  String @map("organization_id") @db.Uuid
+  clientProfileId String @map("client_profile_id") @db.Uuid
+
+  email     String @db.VarChar(320)
+  tokenHash String @unique @map("token_hash") @db.VarChar(64)
+
+  status     ClientInvitationStatus @default(PENDING)
+  expiresAt  DateTime               @map("expires_at") @db.Timestamptz(3)
+  acceptedAt DateTime?              @map("accepted_at") @db.Timestamptz(3)
+  revokedAt  DateTime?              @map("revoked_at") @db.Timestamptz(3)
+
+  createdByUserId  String  @map("created_by_user_id") @db.Uuid
+  acceptedByUserId String? @map("accepted_by_user_id") @db.Uuid
+
+  organization  Organization  @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  clientProfile ClientProfile @relation(fields: [organizationId, clientProfileId], references: [organizationId, id], onDelete: Restrict, onUpdate: Cascade)
+
+  createdByUser  User  @relation("InvitationCreatedBy", fields: [createdByUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  acceptedByUser User? @relation("InvitationAcceptedBy", fields: [acceptedByUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([organizationId, clientProfileId, status])
+  @@index([organizationId, status, expiresAt])
+  @@index([createdByUserId])
+  @@index([acceptedByUserId])
+  @@map("client_invitations")
+}
+
 // ============================================================
 // USER
 // ============================================================
@@ -64,6 +141,11 @@ model User {
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  clientProfiles ClientProfile[]
+
+  createdInvitations  ClientInvitation[] @relation("InvitationCreatedBy")
+  acceptedInvitations ClientInvitation[] @relation("InvitationAcceptedBy")
 
   @@index([status, createdAt])
   @@map("users")
@@ -84,6 +166,9 @@ model Organization {
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  clientProfiles    ClientProfile[]
+  clientInvitations ClientInvitation[]
 
   @@index([status, createdAt])
   @@map("organizations")

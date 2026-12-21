@@ -199,6 +199,8 @@ export type OrganizationWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
+  clientProfiles?: Prisma.ClientProfileListRelationFilter
+  clientInvitations?: Prisma.ClientInvitationListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -210,6 +212,8 @@ export type OrganizationOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
+  clientProfiles?: Prisma.ClientProfileOrderByRelationAggregateInput
+  clientInvitations?: Prisma.ClientInvitationOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -224,6 +228,8 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
+  clientProfiles?: Prisma.ClientProfileListRelationFilter
+  clientInvitations?: Prisma.ClientInvitationListRelationFilter
 }, "id" | "slug">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -261,6 +267,8 @@ export type OrganizationCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -272,6 +280,8 @@ export type OrganizationUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -283,6 +293,8 @@ export type OrganizationUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -294,6 +306,8 @@ export type OrganizationUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -326,6 +340,11 @@ export type OrganizationUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type OrganizationScalarRelationFilter = {
+  is?: Prisma.OrganizationWhereInput
+  isNot?: Prisma.OrganizationWhereInput
+}
+
 export type OrganizationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -356,9 +375,32 @@ export type OrganizationMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type OrganizationScalarRelationFilter = {
-  is?: Prisma.OrganizationWhereInput
-  isNot?: Prisma.OrganizationWhereInput
+export type OrganizationCreateNestedOneWithoutClientProfilesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutClientProfilesInput, Prisma.OrganizationUncheckedCreateWithoutClientProfilesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutClientProfilesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutClientProfilesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutClientProfilesInput, Prisma.OrganizationUncheckedCreateWithoutClientProfilesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutClientProfilesInput
+  upsert?: Prisma.OrganizationUpsertWithoutClientProfilesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutClientProfilesInput, Prisma.OrganizationUpdateWithoutClientProfilesInput>, Prisma.OrganizationUncheckedUpdateWithoutClientProfilesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutClientInvitationsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutClientInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutClientInvitationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutClientInvitationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutClientInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutClientInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutClientInvitationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutClientInvitationsInput
+  upsert?: Prisma.OrganizationUpsertWithoutClientInvitationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutClientInvitationsInput, Prisma.OrganizationUpdateWithoutClientInvitationsInput>, Prisma.OrganizationUncheckedUpdateWithoutClientInvitationsInput>
 }
 
 export type EnumOrganizationStatusFieldUpdateOperationsInput = {
@@ -379,6 +421,134 @@ export type OrganizationUpdateOneRequiredWithoutMembershipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutMembershipsInput, Prisma.OrganizationUpdateWithoutMembershipsInput>, Prisma.OrganizationUncheckedUpdateWithoutMembershipsInput>
 }
 
+export type OrganizationCreateWithoutClientProfilesInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutClientProfilesInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutClientProfilesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutClientProfilesInput, Prisma.OrganizationUncheckedCreateWithoutClientProfilesInput>
+}
+
+export type OrganizationUpsertWithoutClientProfilesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutClientProfilesInput, Prisma.OrganizationUncheckedUpdateWithoutClientProfilesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutClientProfilesInput, Prisma.OrganizationUncheckedCreateWithoutClientProfilesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutClientProfilesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutClientProfilesInput, Prisma.OrganizationUncheckedUpdateWithoutClientProfilesInput>
+}
+
+export type OrganizationUpdateWithoutClientProfilesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutClientProfilesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutClientInvitationsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutClientInvitationsInput = {
+  id?: string
+  name: string
+  slug: string
+  timezone?: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutClientInvitationsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutClientInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutClientInvitationsInput>
+}
+
+export type OrganizationUpsertWithoutClientInvitationsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutClientInvitationsInput, Prisma.OrganizationUncheckedUpdateWithoutClientInvitationsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutClientInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutClientInvitationsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutClientInvitationsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutClientInvitationsInput, Prisma.OrganizationUncheckedUpdateWithoutClientInvitationsInput>
+}
+
+export type OrganizationUpdateWithoutClientInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutClientInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
 export type OrganizationCreateWithoutMembershipsInput = {
   id?: string
   name: string
@@ -387,6 +557,8 @@ export type OrganizationCreateWithoutMembershipsInput = {
   status?: $Enums.OrganizationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  clientProfiles?: Prisma.ClientProfileCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMembershipsInput = {
@@ -397,6 +569,8 @@ export type OrganizationUncheckedCreateWithoutMembershipsInput = {
   status?: $Enums.OrganizationStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  clientProfiles?: Prisma.ClientProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMembershipsInput = {
@@ -423,6 +597,8 @@ export type OrganizationUpdateWithoutMembershipsInput = {
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clientProfiles?: Prisma.ClientProfileUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
@@ -433,6 +609,8 @@ export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
   status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clientProfiles?: Prisma.ClientProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  clientInvitations?: Prisma.ClientInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -442,10 +620,14 @@ export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
 
 export type OrganizationCountOutputType = {
   memberships: number
+  clientProfiles: number
+  clientInvitations: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | OrganizationCountOutputTypeCountMembershipsArgs
+  clientProfiles?: boolean | OrganizationCountOutputTypeCountClientProfilesArgs
+  clientInvitations?: boolean | OrganizationCountOutputTypeCountClientInvitationsArgs
 }
 
 /**
@@ -465,6 +647,20 @@ export type OrganizationCountOutputTypeCountMembershipsArgs<ExtArgs extends runt
   where?: Prisma.MembershipWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountClientProfilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientProfileWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountClientInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientInvitationWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -475,6 +671,8 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   createdAt?: boolean
   updatedAt?: boolean
   memberships?: boolean | Prisma.Organization$membershipsArgs<ExtArgs>
+  clientProfiles?: boolean | Prisma.Organization$clientProfilesArgs<ExtArgs>
+  clientInvitations?: boolean | Prisma.Organization$clientInvitationsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -511,6 +709,8 @@ export type OrganizationSelectScalar = {
 export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "timezone" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | Prisma.Organization$membershipsArgs<ExtArgs>
+  clientProfiles?: boolean | Prisma.Organization$clientProfilesArgs<ExtArgs>
+  clientInvitations?: boolean | Prisma.Organization$clientInvitationsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -520,6 +720,8 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
   name: "Organization"
   objects: {
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
+    clientProfiles: Prisma.$ClientProfilePayload<ExtArgs>[]
+    clientInvitations: Prisma.$ClientInvitationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -924,6 +1126,8 @@ readonly fields: OrganizationFieldRefs;
 export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   memberships<T extends Prisma.Organization$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  clientProfiles<T extends Prisma.Organization$clientProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$clientProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  clientInvitations<T extends Prisma.Organization$clientInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$clientInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1374,6 +1578,54 @@ export type Organization$membershipsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.MembershipScalarFieldEnum | Prisma.MembershipScalarFieldEnum[]
+}
+
+/**
+ * Organization.clientProfiles
+ */
+export type Organization$clientProfilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClientProfile
+   */
+  select?: Prisma.ClientProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClientProfile
+   */
+  omit?: Prisma.ClientProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientProfileInclude<ExtArgs> | null
+  where?: Prisma.ClientProfileWhereInput
+  orderBy?: Prisma.ClientProfileOrderByWithRelationInput | Prisma.ClientProfileOrderByWithRelationInput[]
+  cursor?: Prisma.ClientProfileWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClientProfileScalarFieldEnum | Prisma.ClientProfileScalarFieldEnum[]
+}
+
+/**
+ * Organization.clientInvitations
+ */
+export type Organization$clientInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClientInvitation
+   */
+  select?: Prisma.ClientInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClientInvitation
+   */
+  omit?: Prisma.ClientInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientInvitationInclude<ExtArgs> | null
+  where?: Prisma.ClientInvitationWhereInput
+  orderBy?: Prisma.ClientInvitationOrderByWithRelationInput | Prisma.ClientInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.ClientInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClientInvitationScalarFieldEnum | Prisma.ClientInvitationScalarFieldEnum[]
 }
 
 /**

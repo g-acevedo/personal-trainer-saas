@@ -18,6 +18,16 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
+ * Model ClientProfile
+ * 
+ */
+export type ClientProfile = Prisma.ClientProfileModel
+/**
+ * Model ClientInvitation
+ * 
+ */
+export type ClientInvitation = Prisma.ClientInvitationModel
+/**
  * Model User
  * 
  */
