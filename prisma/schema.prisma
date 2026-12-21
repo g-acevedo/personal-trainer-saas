@@ -218,6 +218,7 @@ model ClientProfile {
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   user         User?        @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  membership   Membership?  @relation(fields: [organizationId, userId], references: [organizationId, userId], onDelete: Restrict, onUpdate: Cascade)
 
   invitations        ClientInvitation[]
   programAssignments ProgramAssignment[]
@@ -355,6 +356,7 @@ model Membership {
 
   availabilityRules   AvailabilityRule[] @relation("AvailabilityRuleCoachMembership")
   coachedAppointments Appointment[]      @relation("AppointmentCoachMembership")
+  clientProfile       ClientProfile?
 
   // One membership per user within an organization.
   @@unique([organizationId, userId])
@@ -448,7 +450,7 @@ model ProgramWorkout {
   name        String  @db.VarChar(120)
   description String? @db.Text
 
-  dayNumber Int
+  dayNumber Int @map("day_number")
   sortOrder Int @map("sort_order")
 
   exercises ProgramExercise[]
