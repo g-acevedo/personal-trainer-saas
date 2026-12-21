@@ -1,8 +1,118 @@
 generator client {
-    provider = "prisma-client"
-    output = "../src/generated/prisma"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
-    provider = "postgresql"
+  provider = "postgresql"
+}
+
+// ============================================================
+// ENUMS
+// ============================================================
+
+enum PlatformRole {
+  USER
+  SUPERADMIN
+
+  @@map("platform_role")
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+
+  @@map("user_status")
+}
+
+enum OrganizationStatus {
+  ACTIVE
+  SUSPENDED
+  ARCHIVED
+
+  @@map("organization_status")
+}
+
+enum MembershipRole {
+  OWNER
+  STAFF
+  CLIENT
+
+  @@map("membership_role")
+}
+
+enum MembershipStatus {
+  ACTIVE
+  SUSPENDED
+  LEFT
+
+  @@map("membership_status")
+}
+
+// ============================================================
+// USER
+// ============================================================
+
+model User {
+  id           String       @id @default(uuid()) @db.Uuid
+  email        String       @unique @db.VarChar(320)
+  name         String?      @db.VarChar(120)
+  platformRole PlatformRole @default(USER) @map("platform_role")
+  status       UserStatus   @default(ACTIVE)
+
+  memberships Membership[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+  @@map("users")
+}
+
+// ============================================================
+// ORGANIZATION
+// ============================================================
+
+model Organization {
+  id       String             @id @default(uuid()) @db.Uuid
+  name     String             @db.VarChar(120)
+  slug     String             @unique @db.VarChar(63)
+  timezone String             @default("America/Argentina/Buenos_Aires") @db.VarChar(64)
+  status   OrganizationStatus @default(ACTIVE)
+
+  memberships Membership[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+  @@map("organizations")
+}
+
+// ============================================================
+// MEMBERSHIP
+// ============================================================
+
+model Membership {
+  id             String           @id @default(uuid()) @db.Uuid
+  organizationId String           @map("organization_id") @db.Uuid
+  userId         String           @map("user_id") @db.Uuid
+  role           MembershipRole
+  status         MembershipStatus @default(ACTIVE)
+
+  joinedAt DateTime @default(now()) @map("joined_at") @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  // One membership per user within an organization.
+  @@unique([organizationId, userId])
+  // Organization member management and authorization.
+  @@index([organizationId, status, role])
+  // Find a user's active memberships.
+  @@index([userId, status])
+  @@map("memberships")
 }

@@ -97,3 +97,63 @@ A user may have permission to perform an action while the organization's subscri
 The backend must enforce both authorization and plan entitlements.
 
 Plan checks must be centralized rather than scattered throughout the application.
+
+
+
+## Authorization boundaries
+
+Authorization has two distinct scopes.
+
+### Platform authorization
+
+Platform authorization is represented by User.platformRole.
+
+- USER: ordinary platform identity.
+- SUPERADMIN: platform-level administrative access.
+
+SUPERADMIN is not an organization membership role.
+
+Platform administration must be implemented separately from tenant authorization. Access to sensitive tenant data must be purpose-limited and audited.
+
+### Organization authorization
+
+Organization authorization is represented by Membership.role and Membership.status.
+
+Roles:
+- OWNER: manages the organization and its members.
+- STAFF: future role for authorized organization personnel.
+- CLIENT: accesses their own client-facing resources.
+
+Membership statuses:
+- ACTIVE: may access resources allowed by the assigned role.
+- SUSPENDED: access is denied.
+- LEFT: access is denied.
+
+### Server-side authorization
+
+The backend must:
+
+1. Authenticate the user.
+2. Resolve their membership in the requested organization.
+3. Verify that the membership is ACTIVE.
+4. Verify that the role permits the operation.
+5. Derive organizationId from the verified membership.
+6. Scope all tenant-owned database queries by organizationId.
+
+Frontend permissions are for user experience only and are never an authorization boundary.
+
+### Tenant isolation
+
+Every tenant-owned resource must be scoped to an organization.
+
+Where one tenant-owned record references another, use organization-scoped composite foreign keys where applicable.
+
+A record ID alone is never sufficient proof that a user can access that record.
+
+### Membership lifecycle and ownership
+
+- A suspended or departed member cannot access organization resources.
+- An organization must be created with an OWNER membership in the same transaction.
+- An organization must not lose its last active owner through ordinary membership operations.
+- Ownership transfers must be transactional.
+- The database enforces at most one non-LEFT OWNER membership per organization.

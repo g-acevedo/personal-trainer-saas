@@ -251,3 +251,17 @@ Rules:
 - Store invitation tokens as hashes.
 - Use private storage and controlled access for sensitive files.
 - Audit sensitive administrative operations.
+
+
+## 15. Identity and tenant conventions
+
+- User is a global identity and does not contain organizationId.
+- Organization represents a tenant.
+- Membership is the explicit relationship between User and Organization.
+- Platform roles and organization roles must remain separate.
+- Tenant-owned resources require organizationId.
+- Use composite unique constraints and foreign keys to preserve tenant ownership relationships where applicable.
+- Never authorize access using a record ID alone.
+- Normalize email addresses to lowercase before persistence.
+- Invitations are separate records and must not be represented as active memberships.
+- Organization creation and owner assignment must be transactional.
